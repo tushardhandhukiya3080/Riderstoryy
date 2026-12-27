@@ -1,0 +1,165 @@
+﻿.trip-sky {
+  display: none;
+}
+html[data-sky] body:where(:has(#main, .renter)) > .trip-sky {
+  display: block;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -2;
+  --x: 13%;
+  --y: clamp(105px, 13svh, 160px);
+  --size: clamp(42px, 4.25vw, 82px);
+  --halo: #ffc36f80;
+  --disc: linear-gradient(#fff5b4, #ffad34);
+  --wash: linear-gradient(180deg, #ffce882e, transparent 42%);
+  background:
+    radial-gradient(
+      ellipse 29% 28% at var(--x) var(--y),
+      var(--halo),
+      transparent
+    ),
+    var(--wash);
+  transition: opacity 0.5s;
+}
+html[data-sky] body:not(:has(.rental-start)) > .trip-sky {
+  opacity: 0.22;
+}
+.trip-sky span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--disc);
+  box-shadow:
+    0 0 18px var(--halo),
+    0 0 58px 14px var(--halo);
+  animation: sky-rise 6s ease-out both;
+}
+html[data-sky="afternoon"] body > .trip-sky {
+  --x: 87%;
+  --halo: #ffdd653d;
+  --disc: radial-gradient(circle at 40% 35%, #fffbd2, #ffcb3a 82%);
+  --wash: linear-gradient(#82d3ff30, transparent 45%);
+}
+[data-sky="afternoon"] .trip-sky span {
+  animation: none;
+}
+[data-sky="afternoon"] .trip-sky span::before {
+  content: "";
+  position: absolute;
+  inset: -290%;
+  background: repeating-conic-gradient(#ffbf3059 0deg, transparent 6deg 20deg);
+  mask-image: radial-gradient(
+    circle,
+    transparent 10%,
+    black 14%,
+    transparent 65%
+  );
+  animation: sky-rays 68s linear infinite;
+}
+html[data-sky="evening"] body > .trip-sky {
+  --x: 87%;
+  --halo: #ff86446b;
+  --disc: linear-gradient(#ffdd83, #fa6438);
+  --wash: linear-gradient(165deg, #b68ee038, #ff9d6236 20%, transparent 48%);
+}
+[data-sky="evening"] .trip-sky span {
+  animation: sky-set 8s ease-in-out both;
+}
+html[data-sky="night"] body > .trip-sky {
+  --halo: #8daaff47;
+  --disc:
+    radial-gradient(circle at 28% 36%, #bccce18f 0 8%, transparent 9%),
+    radial-gradient(circle at 55% 72%, #a2b5d775 0 10%, transparent 11%),
+    radial-gradient(circle at 72% 50%, #baccdf88 0 6%, transparent 7%),
+    radial-gradient(circle at 38% 34%, #fff, #d9e6fd 55%, #8da5cd);
+  --wash: linear-gradient(#17336666, transparent 52%);
+}
+[data-sky="night"] .trip-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, #fff 1px, transparent 1.5px) 0 0 / 139px 113px,
+    radial-gradient(circle, #c4e3ff 1px, transparent 1.4px) 17px 22px / 83px
+      79px;
+  mask-image: linear-gradient(90deg, black, transparent 32% 68%, black);
+  animation: sky-stars 4s ease-in-out infinite alternate;
+}
+/* A crescent stays legible against the white canvas after sunset. */
+html:not(.night)[data-sky] .trip-sky {
+  --wash: linear-gradient(#f5faf8, transparent 50%);
+}
+html:not(.night)[data-sky="night"] .trip-sky {
+  --halo: #a1c8ff44;
+  --disc: linear-gradient(145deg, #234c69, #459e9c);
+}
+html:not(.night)[data-sky="night"] .trip-sky span {
+  scale: .78;
+  mask-image: radial-gradient(circle at 73% 26%, transparent 46%, black 48%);
+}
+html:not(.night)[data-sky="night"] .trip-sky::before {
+  background: radial-gradient(circle, #428195 1px, transparent 1.6px) 0 0 / 110px 105px;
+  opacity: .35;
+}
+html:not(.night)[data-sky="afternoon"] .trip-sky span::before {opacity: .56;}
+html:not(.night)[data-sky="evening"] .trip-sky {--halo:#ff97554a;}
+@keyframes sky-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--travel, 55px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes sky-set {
+  from {
+    transform: translateY(-28px);
+  }
+  to {
+    transform: translateY(var(--travel, 14px));
+  }
+}
+@keyframes sky-rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sky-stars {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.7;
+  }
+}
+@media (max-width: 960px) {
+  html[data-sky] body:where(:has(#main, .renter)) > .trip-sky {
+    --size: clamp(16px, 5vw, 34px);
+    --y: 82px;
+    --travel: 12px;
+    --x: 5%;
+  }
+  html:is([data-sky="evening"], [data-sky="afternoon"])
+    body:where(:has(#main, .renter))
+    > .trip-sky {
+    --x: 95%;
+  }
+}
+@media (max-width: 370px) {
+  .trip-sky span { top: 68px; width: 12px; height: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trip-sky span,
+  .trip-sky::before,
+  .trip-sky span::before {
+    animation: none !important;
+  }
+}

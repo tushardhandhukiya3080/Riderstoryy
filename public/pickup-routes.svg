@@ -1,0 +1,147 @@
+<svg id="day" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" fill="none">
+  <style>
+    .driving, .signal { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .parked { display: none; }
+      .driving, .signal { display: inline; }
+      .route-lights { animation: trace 3s linear infinite; }
+      .signal { animation: ripple 3.6s ease-out infinite; }
+    }
+    @keyframes trace { to { stroke-dashoffset: -48; } }
+    @keyframes ripple {
+      from { transform: scale(.35); opacity: .85; }
+      to { transform: scale(1.35); opacity: 0; }
+    }
+  </style>
+  <style>
+    svg:not(:target) #leaf stop:first-child {stop-color:#48af87}
+    svg:not(:target) #leaf stop:last-child {stop-color:#125445}
+    svg:not(:target) [stroke-width="67"] {stroke:#39574f}
+    svg:not(:target) [stroke-width="54"] {stroke:#76c6ac;opacity:.72}
+    svg:not(:target) [stroke-width="52"] {stroke:#1c3232}
+    svg:not(:target) [stroke="#90bfae"] {stroke:#b8d8ce;opacity:.78}
+    svg:not(:target) #light stop:last-child {stop-color:#e2fff6;stop-opacity:.94}
+    svg:not(:target) .route-lights {stroke:#59ffc1;stroke-width:4}
+    svg:not(:target) #marker path {fill:#64ffbd;stroke:#baffde;stroke-width:1.5}
+    svg:target #hills {stroke:#7ebda8}
+    svg:target .roadside {opacity:.68}
+    svg:target [stroke-width="70"] {stroke:#69a994;opacity:.31}
+    svg:target [stroke-width="54"] {stroke:#fff;opacity:1}
+    svg:target [stroke-width="67"] {stroke:#f9fffc}
+    svg:target [stroke-width="52"] {stroke:#bfd8cf}
+    svg:target [stroke="#90bfae"] {stroke:#fff;opacity:1}
+    svg:target .route-lights, svg:target .signal {stroke:#00835c;stroke-width:3}
+    svg:target #marker path, svg:target [fill="#83f8c4"] {fill:#005d3c;stroke:#fff;stroke-width:2}
+    svg:target #marker circle:not(:first-child) {stroke:#008253}
+    svg:target #marker circle:last-child {fill:white}
+    svg:target #light stop:last-child {stop-color:white;stop-opacity:1}
+  </style>
+  <defs>
+    <radialGradient id="leaf" cx=".3" cy=".2" r=".85">
+      <stop stop-color="#a3dfb5"/><stop offset="1" stop-color="#479b7b"/>
+    </radialGradient>
+    <g id="tree">
+      <path id="crown" fill="url(#leaf)" d="M-11-5Q-12-11-5-11Q1-16 6-10Q13-10 12-3Q17 3 10 7Q9 14 3 12Q-3 16-7 10Q-15 10-12 3Q-17-2-11-5Z"/>
+      <path d="M9 10L-6-7M4 4L5-5M-1-1L-7 1" stroke="#186848" stroke-width="1.4" stroke-linecap="round" opacity=".52"/>
+    </g>
+    <g id="grove" opacity=".78">
+      <use href="#tree" transform="translate(16 -13) scale(.8)"/>
+      <use href="#tree" transform="translate(-7 -9) scale(1.26)"/>
+      <use href="#tree" transform="translate(6 7) scale(.9)"/>
+    </g>
+    <linearGradient id="fade">
+      <stop stop-color="#fff"/><stop offset=".31" stop-color="#000"/>
+      <stop offset=".69" stop-color="#000"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="edges"><rect width="1600" height="960" fill="url(#fade)"/></mask>
+    <linearGradient id="paint">
+      <stop stop-color="#164636"/><stop offset=".12" stop-color="#7de8bc"/>
+      <stop offset=".28" stop-color="#239e78"/><stop offset=".7" stop-color="#0c694f"/>
+      <stop offset=".92" stop-color="#48c397"/><stop offset="1" stop-color="#0b3029"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#8fffe2" stop-opacity="0"/><stop offset="1" stop-color="#bdffea" stop-opacity=".66"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#43ffc1" stop-opacity=".6"/><stop offset="1" stop-color="#00c48b" stop-opacity="0"/>
+    </radialGradient>
+    <path id="road" d="M-60 683C88 613 186 586 133 468L79 348C29 237 148 195 242 195S370 122 436 24M1660 718C1555 663 1435 627 1474 494S1620 279 1468 217S1326 208 1183 11"/>
+    <path id="ridge" d="M-90 30C25 72 158 11 219 116S266 250 410 276S445 429 311 483S291 635 387 678S442 790 352 896L243 1040"/>
+    <g id="hills" stroke="#73c3ad" stroke-width="1">
+      <use href="#ridge" transform="translate(0 0)"/>
+      <use href="#ridge" transform="translate(-15 5)"/>
+      <use href="#ridge" transform="translate(-30 10)"/>
+      <use href="#ridge" transform="translate(-45 15)"/>
+      <use href="#ridge" transform="translate(-60 20)"/>
+      <use href="#ridge" transform="translate(-75 25)"/>
+      <use href="#ridge" transform="translate(-90 30)"/>
+      <use href="#ridge" transform="translate(-105 35)"/>
+      <use href="#ridge" transform="translate(-120 40)"/>
+      <use href="#ridge" transform="translate(-135 45)"/>
+      <use href="#ridge" transform="translate(-150 50)"/>
+      <use href="#ridge" transform="translate(-165 55)"/>
+      <use href="#ridge" transform="translate(-180 60)"/>
+      <use href="#ridge" transform="translate(-195 65)"/>
+      <use href="#ridge" transform="translate(-210 70)"/>
+      <use href="#ridge" transform="translate(-225 75)"/>
+      <use href="#ridge" transform="translate(-240 80)"/>
+      <use href="#ridge" transform="translate(-255 85)"/>
+      <use href="#ridge" transform="translate(-270 90)"/>
+      <use href="#ridge" transform="translate(-285 95)"/>
+      <use href="#ridge" transform="translate(-300 100)"/>
+      <use href="#ridge" transform="translate(-315 105)"/>
+      <use href="#ridge" transform="translate(-330 110)"/>
+      <use href="#ridge" transform="translate(-345 115)"/>
+      <use href="#ridge" transform="translate(-360 120)"/>
+      <use href="#ridge" transform="translate(-375 125)"/>
+    </g>
+    
+    <g id="coupe">
+      <path fill="url(#light)" d="M-17-35L-57-138H13L-9-35ZM17-35L57-138H-13L9-35Z"/>
+      <rect x="-24" y="-41" width="48" height="89" rx="16" fill="#020909" opacity=".7"/>
+      <path fill="url(#paint)" stroke="#9cf4ce" stroke-width=".7" d="M-20-29Q-20-42-9-43H9Q20-42 20-29V30Q20 42 10 42H-10Q-20 42-20 30Z"/>
+      <path fill="#091d20" stroke="#37645e" d="M-16-15Q0-22 16-15L13 0Q0-3-13 0ZM-13 18Q0 22 13 18L16 29Q0 34-16 29ZM-17-10L-14 4V17L-17 24ZM17-10L14 4V17L17 24Z"/>
+      <path d="M-14-36L-10-21M14-36L10-21M-13 3Q0 0 13 3" stroke="#a0f7ce" opacity=".6"/>
+      <path d="M-24-6L-18-9M24-6L18-9" stroke="#43b493" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-17-33L-10-39M17-33L10-39" stroke="#e2fffa" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-17 35L-8 39M17 35L8 39" stroke="#ff7265" stroke-width="3"/>
+    </g>
+  </defs>
+  <g mask="url(#edges)">
+    <g opacity=".13"><use href="#hills"/><use href="#hills" transform="translate(1620 -80) scale(-1 1.1)"/></g>
+    <g class="roadside">
+      <use href="#grove" transform="translate(85 155)"/>
+      <use href="#grove" transform="translate(168 258) scale(.75)"/>
+      <use href="#grove" transform="translate(44 465) rotate(30)"/>
+      <use href="#grove" transform="translate(167 654) scale(1.2)"/>
+      <use href="#grove" transform="translate(1550 160) rotate(-25)"/>
+      <use href="#grove" transform="translate(1457 340) scale(.84)"/>
+      <use href="#grove" transform="translate(1555 518) scale(1.22)"/>
+      <use href="#grove" transform="translate(1432 677)"/>
+    </g>
+    <use href="#road" stroke="#477e6c" stroke-width="70" opacity=".42"/>
+    <use href="#road" stroke="#101e1e" stroke-width="67"/>
+    <use href="#road" stroke="#6eae96" stroke-width="54" opacity=".33"/>
+    <use href="#road" stroke="#152524" stroke-width="52"/>
+    <path d="M-60 683C88 613 186 586 133 468L79 348C29 237 148 195 242 195S370 122 436 24M1468 217C1316 155 1326 208 1183 11" stroke="#90bfae" stroke-width="2" stroke-dasharray="12 13" opacity=".53"/>
+    <g class="driving">
+      <animateMotion path="M-60 683C88 613 186 586 133 468L79 348C29 237 148 195 242 195S370 122 436 24" rotate="auto" dur="22s" begin="-8s" repeatCount="indefinite"/>
+      <use href="#coupe" transform="rotate(90) scale(.86)"/>
+    </g>
+    <use class="parked" href="#coupe" transform="translate(106 408) rotate(-24) scale(.86)"/>
+    <g transform="translate(1468 217)">
+      <circle class="signal" r="36" stroke="#65ffbf" stroke-width="2"/>
+    </g>
+    <g id="marker" transform="translate(1468 217)">
+      <circle r="46" fill="url(#glow)" opacity=".6"/>
+      <circle r="20" stroke="#76ffd0" opacity=".22"/>
+      <circle r="11" stroke="#76ffd0" opacity=".55"/>
+      <circle r="5" fill="#9dffda"/>
+      <path d="M0-12C-4-17-17-30-17-40a17 17 0 1 1 34 0C17-30 4-17 0-12Z" fill="#52e4ac"/>
+      <circle cy="-40" r="7" fill="#0b2a20"/>
+    </g>
+    <path class="route-lights" d="M1660 718C1555 663 1435 627 1474 494C1513 361 1620 279 1468 217" stroke="#4be1a4" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+    <circle cx="1474" cy="494" r="34" fill="url(#glow)"/>
+    <path transform="translate(1474 494) rotate(16.34)" d="M0-19L13 14L0 8L-13 14Z" stroke-linejoin="round" fill="#83f8c4" stroke="#0a513a" stroke-width="2"/>
+  </g>
+</svg>

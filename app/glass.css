@@ -1,0 +1,163 @@
+﻿/* Rider's Story glass surfaces. Geometry and breakpoints stay in the base styles. */
+:root {
+  --green: #006e52;
+  --deep: #003f35;
+  --body: #38564f;
+  --mint: #e0f5ed;
+  --line: #16634f30;
+  --frost: linear-gradient(122deg, #fffffff7, #f1fffaf0 55%, #e2f6f4f7);
+  --sheet: linear-gradient(124deg, #ffffffd9, #ffffff85 55%, #e0f9ef99);
+  --edge: inset 0 0 0 1px #ffffffdb, inset 0 2px 1px #ffffffa6;
+  --lift: 0 12px 36px -12px #004d4136, 0 2px 6px #003c3009;
+  --blur: blur(22px) saturate(145%);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --frost: linear-gradient(122deg, #ffffffed, #f7fffbc9 54%, #e9fff6cc);
+  }
+}
+body, .workspace, .gate {
+  color: #072f29;
+  background-color: #f2faf7;
+  background-image:
+    radial-gradient(ellipse 70% 34% at 4% 34%, #bcefe182, transparent),
+    radial-gradient(ellipse 70% 34% at 92% 66%, #cde6ff77, transparent),
+    linear-gradient(90deg, #f8fffd, #eaf7ef);
+  background-size: 100% 1100px;
+  background-repeat: repeat-y;
+}
+::selection { background: #a3ead0; color: #003529; }
+.tint, .types, .types + .tint {
+  background: linear-gradient(130deg, #faffff52, #c3eedf52 54%, #ebfbffaa);
+}
+header, .bottom, .mega, header nav.opened, .member-pop,
+.listing .tools, .searchbox, dialog, dialog:has(.compact), .board, .crm-toast {
+  background: var(--frost);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--edge), var(--lift);
+}
+header, .bottom {
+  box-shadow: var(--edge), 0 4px 24px #0033260d;
+}
+.mega, header nav.opened, .member-pop {
+  background-color: #f4fffbe8;
+}
+.hero {
+  background:
+    radial-gradient(ellipse at 8% 98%, #82e3c582, transparent 39%),
+    radial-gradient(ellipse at 64% 0%, #b9e4f585, transparent 55%),
+    linear-gradient(122deg, #fafffe 0%, #e1f7ed 44%, #f9f5df 100%);
+}
+.hero:after {
+  background: linear-gradient(90deg, #effff68f, #f4fff9b3 27%, transparent 44%);
+}
+.pitch h1 { color: #052e28; letter-spacing: -.055em; }
+.pitch em, .pitch small { color: #00684e; }
+.pitch p { color: #284f44; }
+.pin, .mini { color: #164c40; }
+.pin {
+  width: fit-content;
+  border-radius: 40px;
+  background: #ffffff73;
+  box-shadow: 0 0 0 8px #ffffff73, 0 0 0 9px #ffffffa1, 0 8px 22px #00503c16;
+}
+.floating .searchbox {
+  background: var(--frost);
+  border-color: #ffffffb3;
+  box-shadow: var(--edge), 0 18px 48px -14px #094f4345, 0 3px 8px #094f430d;
+}
+.fields label + label:before { background: #185e493d; }
+.fields span, .spec, .mini, .crumb { color: #35574e; }
+.fields label:hover, .fields label:focus-within, .panel .searchbox {
+  background: #ffffffb0;
+  box-shadow: var(--edge);
+}
+.btn, header .btn, .pitch .btn, .fields .btn, #cars article .btn, .whats {
+  color: white;
+  background: linear-gradient(132deg, #008360, #00654e 60%, #005341);
+  box-shadow: inset 0 1px 1px #ffffff69, inset 0 0 0 1px #00543b33, 0 6px 16px -5px #00563c52;
+}
+.btn, .pitch .btn, #cars article .btn, .fields .btn { border-radius: 15px; }
+.btn:hover, .pitch .btn:hover, .fields .btn:hover, #cars article .btn:hover, header .btn:hover {
+  background: linear-gradient(132deg, #006d51, #003f35);
+  color: white;
+  box-shadow: var(--edge), 0 9px 23px -6px #00563c59;
+}
+.dark .btn.light {
+  color: #004938;
+  background: var(--frost);
+  box-shadow: var(--edge), var(--lift);
+}
+.dark .btn.light:hover { background: white; color: var(--deep); }
+.listing .tools { padding-inline: 10px; }
+.listing .tools, .itinerary, .board, .categories a, .panel .searchbox,
+.panel .lead p, .drive-photo img { border-radius: 18px; }
+.itinerary, .panel .lead p, .categories a, .chips button, .drive-photo img {
+  background: var(--sheet);
+  box-shadow: var(--edge), 0 6px 18px #104b3a0a;
+}
+#cars .cards article {
+  border-color: transparent;
+  border-radius: 20px;
+  background: var(--sheet);
+  box-shadow: var(--edge), 0 10px 30px -12px #0046372b;
+}
+#cars article > :is(small,h3,.spec,.between) {
+  margin-inline: clamp(10px, 1vw, 16px);
+}
+#cars .car-shot, .places a, .places img, .cards a .photo, .pair > .photo {
+  border-radius: 20px;
+  box-shadow: 0 6px 22px #053d3012;
+}
+#cars .save-car, .panel .close, .member b {
+  background: #ffffffde;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--edge), 0 3px 12px #052f2926;
+}
+.tabs, #cars .tabs, .trust, details { border-color: var(--line); }
+.tabs button.active, #cars .tabs button.active { color: var(--green); border-color: var(--green); }
+:is(.lead, .compact, .desk, .tools) :is(input:not([type=checkbox],[type=radio]),select,textarea) {
+  background-color: #ffffffc7;
+  border-color: #719f92;
+  border-radius: 12px;
+  color: #073b32;
+  box-shadow: inset 0 1px 3px #0243320c;
+}
+:is(.lead,.compact,.desk) :is(input,textarea)::placeholder { color: #526d65; }
+:is(.lead, .compact, .desk, .tools) :is(input,select,textarea):focus-visible {
+  background-color: white;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+dialog::backdrop {
+  background: #052e28a6;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+dialog, dialog:has(.compact) {
+  background-color: #f4fffba8;
+  box-shadow: var(--edge), 0 28px 90px #002d2947;
+}
+.drive-photo, .workspace > aside, footer.dark, .announcement {
+  background: radial-gradient(ellipse at top left,#00745c,transparent 68%),
+    linear-gradient(140deg,#005041,#002f2a);
+}
+.drive-photo, .workspace > aside { box-shadow: inset 0 1px 1px #ffffff45; }
+.switch { background: #bcded659; box-shadow: inset 0 1px 3px #00493215; }
+.panel .switch button[aria-pressed=true], .panel .auth-form .auth-option {
+  background: #ffffffd6;
+  color: #004e3c;
+  box-shadow: var(--edge), 0 3px 10px #07453514;
+}
+.workspace > aside [aria-current], .workspace > aside > *:hover {
+  color: white;
+  background: #ffffff21;
+  box-shadow: inset 0 0 0 1px #ffffff40;
+}
+.desk th { background: #d9efe6; }
+.desk .board, .gate .board { border-color: #ffffffb8; }
+@media (prefers-reduced-transparency: reduce) {
+  :root { --frost: #f8fffc; --sheet: #f8fffc; --blur: none; }
+}

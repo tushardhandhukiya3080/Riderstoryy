@@ -1,0 +1,235 @@
+﻿.demo {
+  max-width: 1080px;
+  margin: auto;
+  padding: clamp(16px, 4vw, 56px);
+  min-height: 100dvh;
+  --accent-demo: #006648;
+}
+.top,
+.total,
+.docs > div,
+.methods button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.top b {
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+.demo button {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+.notice {
+  background: #ddf5ea;
+  color: #07543e;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 15px 0 24px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.box {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px #012b2010;
+}
+.box aside {
+  background: #003e32;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+.box aside > div,
+.box section {
+  padding: clamp(21px, 3vw, 40px);
+  min-width: 0;
+}
+.box aside img {
+  width: 100%;
+  aspect-ratio: 1.14;
+  object-fit: cover;
+}
+.box small {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 750;
+}
+.box aside small {
+  color: #80fac3;
+}
+.box h1,
+.box h2 {
+  font-size: clamp(23px, 3vw, 31px);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  margin: 9px 0 12px;
+  color: inherit;
+}
+.box h1:focus {
+  outline: 0;
+}
+.box p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 12px 0;
+  color: inherit;
+}
+.total {
+  border-top: 1px solid #ffffff45;
+  margin-top: 24px;
+  padding-top: 18px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.box ol {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 0;
+}
+.box li {
+  font-size: clamp(10px, 2vw, 12px);
+  font-weight: 600;
+  text-align: center;
+}
+.box li span {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 5px;
+  border-radius: 100%;
+  border: 1px solid var(--line);
+}
+.box li[aria-current] span,
+.box li[data-done="true"] span {
+  background: var(--accent-demo);
+  color: white;
+}
+.docs {
+  margin: 16px 0;
+}
+.docs > div {
+  justify-content: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+.docs span,
+.docs strong,
+.methods button svg:last-child:not(:first-child) {
+  margin-left: auto;
+}
+.docs span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.demo .primary {
+  background: var(--accent-demo);
+  color: white;
+  margin: 18px 0 6px;
+  border-radius: 30px;
+  width: 100%;
+  padding: 14px;
+}
+.demo .primary:hover {
+  background: #004c37;
+}
+.box section button:not(.primary) {
+  width: 100%;
+}
+.box label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.box input {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 6px;
+  font-size: 16px;
+}
+.methods {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+.methods button {
+  justify-content: flex-start;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.methods button[aria-pressed="true"] {
+  border-color: #149869;
+  background: #10bb7c18;
+}
+.box [role="alert"] {
+  color: #b53324;
+}
+@media (max-width: 730px) {
+  .box {
+    display: block;
+  }
+  .box aside {
+    flex-direction: row;
+    align-items: center;
+    padding: 14px;
+    gap: 14px;
+  }
+  .box aside img {
+    width: 27%;
+    aspect-ratio: 0.8;
+    border-radius: 12px;
+  }
+  .box aside > div {
+    padding: 0;
+  }
+  .box aside h2 {
+    font-size: 17px;
+    margin: 4px 0;
+  }
+  .box aside p {
+    margin: 4px 0;
+    font-size: 12px;
+  }
+  .total {
+    margin-top: 8px;
+    padding-top: 6px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .box aside small {
+    font-size: 9px;
+  }
+  .box ol {
+    margin-bottom: 16px;
+  }
+  .notice {
+    font-size: 12px;
+    margin: 8px 0 14px;
+  }
+  .box section {
+    padding: 18px;
+  }
+  .top b {
+    font-size: 20px;
+  }
+}

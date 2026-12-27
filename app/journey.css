@@ -1,0 +1,4724 @@
+/* Public rental experience. Staff routes keep their existing theme. */
+body:has(#main, .renter) {
+  --green: #087552;
+  --deep: #064e3b;
+  --mint: #eef8f2;
+  --line: #e1e7e3;
+  --body: #45564e;
+  --lime: #c6f432;
+  color: #151e19;
+  background: white;
+  font-variant-numeric: tabular-nums;
+}
+body:has(.journey-picker[open]) {
+  overflow: hidden;
+}
+:where(body:has(#main, .renter)) {
+  .wrap {
+    width: 92%;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.045em;
+    line-height: 1.12;
+  }
+  h2 {
+    font-size: clamp(34px, 3.1vw, 46px);
+    font-weight: 770;
+  }
+  p {
+    line-height: 1.65;
+  }
+  small {
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+  section.wrap {
+    padding-block: clamp(56px, 5vw, 80px);
+  }
+  .btn,
+  .pitch .btn,
+  #cars article .btn,
+  header .btn,
+  .fields .btn {
+    background: var(--deep);
+    color: white;
+    border-radius: 12px;
+    box-shadow: none;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      transform 0.2s;
+  }
+  .btn:hover,
+  #cars article .btn:hover,
+  header .btn:hover,
+  .fields .btn:hover {
+    background: #087552;
+    color: white;
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  :is(a, button, summary, input, textarea, select):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+  header,
+  .mega,
+  header nav.opened,
+  .member-pop,
+  .listing .tools,
+  .bottom,
+  .searchbox,
+  dialog,
+  dialog:has(.compact),
+  .board {
+    background: #fff;
+    backdrop-filter: none;
+    box-shadow: 0 8px 28px #0e322616;
+  }
+  header {
+    box-shadow:
+      0 1px 0 #10151214,
+      0 5px 18px #10151207;
+  }
+  header .wrap {
+    min-height: 76px;
+    gap: 16px;
+  }
+  header .logo img {
+    width: 68px;
+    height: 60px;
+  }
+  .brand-row,
+  .city-trigger,
+  .support-link,
+  .mobile-contact a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-row {
+    gap: 20px;
+  }
+  .city-trigger {
+    font-size: 14px;
+    min-height: 44px;
+    color: var(--deep);
+    font-weight: 650;
+  }
+  .city-trigger svg:last-child {
+    width: 14px;
+  }
+  header nav {
+    gap: clamp(16px, 2vw, 34px);
+  }
+  header nav a,
+  header nav button,
+  .member {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header nav .current {
+    color: var(--green);
+  }
+  .current:after {
+    bottom: -9px;
+    height: 3px;
+    border-radius: 6px;
+  }
+  .support-link svg {
+    width: 20px;
+    height: 20px;
+  }
+  .support-link span {
+    display: none;
+  }
+  .mega {
+    inset-inline: 6%;
+    top: calc(100% - 3px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+  .mega summary {
+    color: var(--deep);
+    font-weight: 750;
+  }
+  .mega a {
+    font-weight: 500;
+  }
+  .mega a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .member-pop {
+    border: 1px solid var(--line);
+  }
+  .hero {
+    background: #0c211a;
+    display: grid;
+    align-items: center;
+    min-height: clamp(504px, 38.5vw, 680px);
+  }
+  .scape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin: 0;
+    mask-image: none;
+  }
+  .scape picture,
+  .scape img {
+    height: 100%;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .scape img {
+    object-fit: cover;
+    object-position: 72% 55%;
+  }
+  .hero:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        90deg,
+        #061611f5 0%,
+        #071d17da 22%,
+        #091d188c 39%,
+        #0e211723 57%,
+        transparent 75%
+      ),
+      linear-gradient(0deg, #061b1699, transparent 26%);
+  }
+  .heroInner {
+    display: block;
+    min-height: 0;
+    padding: 60px 0 108px;
+  }
+  .pitch {
+    width: 50%;
+    max-width: 680px;
+  }
+  .pitch small {
+    color: white;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .pitch small:before {
+    background: var(--lime);
+    height: 2px;
+    width: 30px;
+  }
+  .pitch h1 {
+    color: white;
+    font-size: clamp(58px, 5.15vw, 76px);
+    line-height: 1.06;
+    letter-spacing: -0.058em;
+  }
+  .pitch em {
+    color: var(--lime);
+  }
+  .pitch p {
+    color: #f3f7f5;
+    font-size: clamp(16px, 1.26vw, 18px);
+    max-width: 400px;
+    line-height: 1.55;
+    margin: 20px 0;
+  }
+  .pitch .actions {
+    gap: 22px;
+    flex-flow: row wrap;
+    align-items: center;
+  }
+  .pitch .btn,
+  .pitch .whats-link {
+    background: none;
+    color: white;
+    font-size: 14px;
+    min-height: 44px;
+    padding: 0;
+    box-shadow: none;
+    gap: 8px;
+  }
+  .pitch .btn:hover,
+  .pitch .whats-link:hover {
+    color: var(--lime);
+    transform: none;
+  }
+  .pitch .whats-link svg,
+  .pitch .btn svg {
+    color: var(--lime);
+    width: 19px;
+  }
+  .floating {
+    margin-top: -54px;
+  }
+  .floating .searchbox,
+  .searchbox {
+    background: white;
+    backdrop-filter: none;
+    border-radius: 20px;
+    border: 1px solid #e0e9e4;
+    padding: 20px;
+    box-shadow:
+      0 14px 38px -10px #072b2224,
+      0 2px 6px #09261908;
+  }
+  .fields label {
+    min-height: 64px;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .fields label + label:before {
+    background: #dfe6e1;
+  }
+  .fields label:hover,
+  .fields label:focus-within {
+    background: #f0f8f4;
+    box-shadow: none;
+  }
+  .fields label > svg:first-child {
+    width: 21px;
+    height: 21px;
+  }
+  .fields span {
+    font-size: 13px;
+    color: #51645a;
+  }
+  .fields strong,
+  .fields strong:not(.muted),
+  .fields label:has(select) strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: clamp(14px, 1.06vw, 16px);
+    color: #13231c;
+    letter-spacing: -0.02em;
+  }
+  .fields .btn {
+    background: #087552;
+    font-size: 16px;
+    min-height: 60px;
+    font-weight: 700;
+  }
+  .fields .btn:hover {
+    background: #064e3b;
+  }
+  .trust {
+    padding: 32px 1%;
+    border-color: var(--line);
+  }
+  .trust div {
+    font-size: 14px;
+    color: #283d32;
+  }
+  .trust svg {
+    width: 23px;
+    height: 23px;
+  }
+  .tint,
+  .types,
+  .types + .tint {
+    background: #fff;
+  }
+  .types + .tint,
+  .tint:has(.steps) {
+    background: #f6f8f7;
+  }
+  .types > p,
+  #cars > p {
+    margin-bottom: 18px;
+  }
+  .categories {
+    gap: 14px;
+  }
+  .categories a {
+    background: #f5f7f6;
+    box-shadow: none;
+    border-radius: 16px;
+    font-size: 14px;
+    min-width: 128px;
+  }
+  .categories img {
+    mix-blend-mode: multiply;
+  }
+  .categories a:hover {
+    background: #e9f5ee;
+  }
+  #cars .tabs,
+  .tabs {
+    gap: 28px;
+    border-color: #d4dfd9;
+  }
+  .tabs button,
+  .tabs button.active {
+    min-height: 44px;
+  }
+  .tabs button.active,
+  #cars .tabs button.active {
+    color: var(--green);
+    border-color: var(--green);
+  }
+  #cars .cards,
+  #cars .listing .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  #cars .cards article {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 0 0 18px;
+    box-shadow: 0 4px 12px #132c2007;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  #cars .cards article:hover {
+    border-color: #b4cec0;
+    box-shadow: 0 10px 26px #102c1c12;
+  }
+  #cars .car-shot {
+    border-radius: 19px 19px 0 0;
+    box-shadow: none;
+    background: #eef2ef;
+  }
+  #cars .car-shot .vehicle {
+    aspect-ratio: 1.47;
+    object-position: 50% 68%;
+  }
+  #cars article > :is(small, h3, .spec, .between, .quote-caption) {
+    margin-inline: 20px;
+  }
+  #cars article small {
+    color: #087552;
+    font-weight: 700;
+  }
+  #cars article h3,
+  #cars .listing article h3 {
+    font-size: clamp(20px, 1.55vw, 24px);
+    margin-block: 6px 10px;
+    letter-spacing: -0.035em;
+  }
+  .spec {
+    font-size: 14px;
+    color: #4b5a51;
+  }
+  .quote-caption {
+    margin-top: auto;
+    color: #253e32;
+    font-weight: 650;
+    font-size: 14px;
+  }
+  #cars article .between {
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+    margin-top: 14px;
+    gap: 10px;
+  }
+  #cars article .btn {
+    min-height: 44px;
+    padding: 10px 15px;
+  }
+  #cars article .between button {
+    min-height: 44px;
+  }
+  #cars .save-car {
+    width: 44px;
+    height: 44px;
+    background: #fff;
+    box-shadow: 0 3px 10px #152a251e;
+  }
+  .itinerary {
+    box-shadow: none;
+    color: #064e3b;
+    background: #eef8f2;
+    border-radius: 14px;
+  }
+  .listing {
+    gap: 32px;
+    grid-template-columns: 216px minmax(0, 1fr);
+  }
+  .listing .tools {
+    box-shadow: none;
+    border-radius: 0;
+    padding-inline: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .filter-stack {
+    gap: 16px;
+  }
+  .listing aside {
+    align-self: start;
+    position: sticky;
+    top: 94px;
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+    padding: 6px 8px;
+  }
+  .empty-cars {
+    padding: 40px 24px;
+    background: var(--mint);
+    border-radius: 18px;
+    text-align: center;
+  }
+  .story-benefits .benefit {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+  }
+  .steps small {
+    color: var(--deep);
+  }
+  .places {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    grid-template-rows: repeat(2, clamp(210px, 17vw, 285px));
+    gap: 16px;
+    overflow: visible;
+  }
+  .places a:first-child {
+    grid-row: span 2;
+  }
+  .places a,
+  .places img {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: none;
+  }
+  .places img {
+    object-fit: cover;
+  }
+  .places div {
+    background: linear-gradient(transparent, #061a14de);
+    padding: 72px 20px 20px;
+    font-size: 14px;
+  }
+  .places a h3 {
+    color: white;
+    margin: 0 0 6px;
+  }
+  .places a:first-child h3 {
+    font-size: 32px;
+  }
+  .dark,
+  .host-band {
+    background-color: #0c231c;
+  }
+  .dark small {
+    color: var(--lime);
+  }
+  .dark .btn.light {
+    background: var(--lime);
+    color: #10271c;
+    box-shadow: none;
+  }
+  .dark .btn.light:hover {
+    background: white;
+  }
+  section.wrap.promo {
+    border-radius: 26px;
+  }
+  .testimonials blockquote {
+    border-left: 3px solid var(--green);
+    font-size: clamp(19px, 1.65vw, 25px);
+    line-height: 1.45;
+  }
+  .questions details {
+    padding: 20px 0;
+  }
+  .questions summary:hover {
+    color: var(--green);
+  }
+  .cards a .photo,
+  .pair > .photo {
+    box-shadow: none;
+    border-radius: 20px;
+  }
+  .cards a h3 {
+    font-size: clamp(20px, 1.6vw, 25px);
+  }
+  footer.dark {
+    background: #101512;
+  }
+  .foot b {
+    color: white;
+    font-size: 16px;
+  }
+  .foot a,
+  .legal {
+    color: #d3ded7;
+    font-size: 14px;
+  }
+  .foot a:hover {
+    color: var(--lime);
+  }
+  .foot img {
+    border-radius: 12px;
+  }
+  .guide h2 {
+    font-size: clamp(26px, 2.6vw, 38px);
+  }
+  .route-links a {
+    background: var(--mint);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .guide article {
+    color: #24392d;
+    line-height: 1.75;
+  }
+  .lead:not(.filter-stack),
+  .renter .board,
+  .guide .quote-section {
+    border: 1px solid var(--line);
+    padding: clamp(18px, 2.2vw, 36px);
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 8px 24px #172e2409;
+  }
+  dialog .lead:not(.filter-stack) {
+    padding: 0;
+    box-shadow: none;
+    border: none;
+  }
+  :is(.lead, .compact, .desk, .tools)
+    :is(input:not([type="checkbox"], [type="radio"]), textarea, select) {
+    border-color: #b4c6ba;
+    box-shadow: none;
+    background: white;
+    min-height: 46px;
+  }
+  :is(.lead, .compact, .desk) :is(input, textarea)::placeholder {
+    color: #58695e;
+  }
+  dialog::backdrop {
+    background: #041910af;
+    backdrop-filter: blur(5px);
+  }
+  dialog,
+  dialog:has(.compact) {
+    border-radius: 24px;
+    background: white;
+    box-shadow: 0 22px 88px #02140b40;
+  }
+  dialog:has(.compact) {
+    width: min(880px, 95vw);
+  }
+  dialog:has(.booking) {
+    width: min(1080px, 96vw);
+  }
+  .drive-photo {
+    background: linear-gradient(150deg, #06593f, #062b23);
+  }
+  .drive-photo img {
+    background: #eef5ef;
+    box-shadow: none;
+  }
+  .panel .drive-photo small {
+    color: var(--lime);
+  }
+  .switch {
+    background: #eef4ef;
+    box-shadow: none;
+    border-radius: 14px;
+  }
+  .panel .switch button {
+    border-radius: 11px;
+    min-height: 44px;
+  }
+  .panel .switch button[aria-pressed="true"] {
+    background: white;
+    box-shadow: 0 2px 6px #04251d18;
+  }
+  .panel .auth-form .auth-option {
+    box-shadow: none;
+    border-color: #bfcdc4;
+  }
+  .panel .searchbox {
+    background: #f5f8f6;
+    border: none;
+    box-shadow: none;
+    padding: 12px;
+  }
+  .panel .booking {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 26px;
+  }
+  .booking .vehicle {
+    max-height: 54vh;
+    width: 100%;
+    object-fit: contain;
+    background: #f5f7f6;
+    touch-action: pan-y;
+  }
+  .booking .stickyPanel {
+    align-self: start;
+  }
+  .renter {
+    background: #f6f8f7;
+  }
+  .renter > aside {
+    background: #092e24;
+    box-shadow: none;
+  }
+  .renter .desk {
+    max-width: none;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .account-line {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .account-line b {
+    display: grid;
+    place-items: center;
+    background: var(--deep);
+    color: white;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+  .account-line small {
+    margin: 0;
+  }
+  .rental-record img {
+    float: right;
+    width: min(34%, 215px);
+    aspect-ratio: 1.45;
+    object-fit: cover;
+    border-radius: 14px;
+  }
+  .rental-record {
+    display: flow-root;
+  }
+  .rental-state {
+    color: var(--deep);
+    background: var(--mint);
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .rental-state[data-status="Pending"] {
+    background: #fff2d6;
+    color: #805500;
+  }
+  .rental-state:is([data-status="Cancelled"], [data-status="Declined"]) {
+    background: #feecec;
+    color: #952f23;
+  }
+}
+dialog.journey-picker {
+  width: min(450px, 96vw);
+  max-height: 92dvh;
+  background: white;
+  color: #15291e;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  overscroll-behavior: contain;
+}
+.picker-inner {
+  padding: 24px;
+}
+.picker-inner h2 {
+  font-size: 22px;
+  margin: 0;
+}
+.picker-inner button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.picker-inner input {
+  border: 1px solid #aac1b3;
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 8px 12px;
+  max-width: 100%;
+}
+.picker-inner input[type="search"] {
+  width: 100%;
+  margin: 14px 0;
+}
+.pick-group small {
+  margin: 20px 0 8px;
+  color: #526259;
+}
+.pick-group button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  width: 100%;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 15px;
+}
+.pick-group button svg:last-child {
+  margin-left: auto;
+}
+.pick-group button[aria-pressed="true"],
+.pick-group button:hover,
+.calendar-days .in-range {
+  background: #e4f6ec;
+  color: var(--deep);
+}
+.pick-group svg {
+  color: var(--green);
+}
+.calendar-nav {
+  margin-block: 12px;
+}
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+.calendar-days span {
+  color: #53675b;
+  font-size: 13px;
+  padding: 6px 0;
+}
+.calendar-days button {
+  min-width: 0;
+  font-size: 14px;
+}
+.calendar-days button:hover:not(:disabled),
+.calendar-days button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+  border-radius: 10px;
+}
+.calendar-days button[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.picker-inner button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.pick-time {
+  font-size: 14px;
+  font-weight: 650;
+  margin: 18px 0;
+}
+.picker-inner [role="alert"] {
+  color: #9d240f;
+  font-size: 14px;
+}
+@media (max-width: 1250px) {
+  header .brand-row {
+    gap: 10px;
+  }
+  header .city-trigger {
+    font-size: 13px;
+    gap: 4px;
+  }
+  :where(body:has(#main)) header nav {
+    gap: 13px;
+  }
+  :where(body:has(#main)) header nav a,
+  :where(body:has(#main)) header nav button {
+    font-size: 13px;
+  }
+  #cars .listing .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .floating .searchbox {
+    padding: 14px;
+  }
+  .fields label {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 1100px) and (width>960px) {
+  header .city-trigger {
+    display: none;
+  }
+  .pitch h1 {
+    font-size: 54px;
+  }
+}
+@media (max-width: 960px) {
+  :where(body:has(#main)) header .wrap {
+    gap: 12px;
+    height: 68px;
+    min-height: 68px;
+  }
+  .brand-row {
+    margin-right: auto;
+  }
+  header nav.opened {
+    border-top: 1px solid var(--line);
+    padding: 18px 24px;
+    gap: 6px;
+  }
+  header nav.opened :is(a, button) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  header nav .support-link span {
+    display: inline;
+  }
+  header nav.opened .mega {
+    box-shadow: none;
+    border: none;
+    padding: 0 12px;
+  }
+  .mobile-contact {
+    display: flex;
+    gap: 22px;
+  }
+  .hero {
+    min-height: 430px;
+  }
+  .heroInner {
+    padding: 40px 0 86px;
+  }
+  .pitch {
+    width: 60%;
+  }
+  .pitch h1 {
+    font-size: clamp(44px, 5.7vw, 54px);
+  }
+  .pitch p {
+    max-width: 300px;
+    font-size: 16px;
+  }
+  .pitch small {
+    font-size: 10px;
+  }
+  .pitch .actions {
+    gap: 12px;
+  }
+  .pitch .btn,
+  .pitch .whats-link {
+    font-size: 13px;
+  }
+  .scape img {
+    object-position: 53% 50%;
+  }
+  .hero:after {
+    background: linear-gradient(
+      90deg,
+      #041812fa,
+      #061e19c9 35%,
+      #061e193d 67%,
+      transparent
+    );
+  }
+  .listing .tools {
+    top: 68px;
+  }
+  #cars .cards,
+  #cars .listing .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .trust {
+    padding: 28px 0;
+  }
+  .places {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 260px 210px 210px;
+  }
+  .places a:first-child {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+  .panel .booking {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  :where(body:has(#main)) .wrap {
+    width: calc(100% - 36px);
+  }
+  :where(body:has(#main)) section.wrap {
+    padding-block: 42px;
+  }
+  :where(body:has(#main)) h2 {
+    font-size: clamp(26px, 7vw, 33px);
+  }
+  :where(body:has(#main)) .compact h2 {
+    font-size: 26px;
+  }
+  .categories a {
+    min-width: 118px;
+  }
+  .journey-nav {
+    padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid #e5e9e6;
+  }
+  .journey-nav a {
+    display: grid;
+    justify-items: center;
+    flex: 1;
+    gap: 4px;
+    align-content: center;
+    min-height: 52px;
+    font-size: 11px;
+    color: #234236;
+  }
+  .journey-nav svg {
+    width: 21px;
+    height: 21px;
+  }
+  .journey-nav a[aria-current] {
+    color: var(--green);
+    font-weight: 800;
+  }
+  .trust div {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .trust svg {
+    width: 19px;
+    height: 19px;
+  }
+  .places {
+    display: flex;
+    overflow: auto;
+  }
+  .places a,
+  .places a:first-child {
+    flex: 0 0 75%;
+    height: 280px;
+  }
+  .places a h3,
+  .places a:first-child h3 {
+    font-size: 24px;
+  }
+  .panel .booking {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .booking .vehicle {
+    max-height: 36dvh;
+  }
+  .booking .stickyPanel {
+    position: static;
+  }
+  .booking .stickyPanel .fields .btn {
+    position: sticky;
+    bottom: 0;
+  }
+  .rental-record img {
+    display: block;
+    float: none;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  .renter .desk {
+    padding: 20px;
+  }
+  .foot :is(a, button) {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+@media (max-width: 700px) {
+  :where(body:has(#main)) header .wrap {
+    gap: 8px;
+    min-height: 64px;
+    height: 64px;
+  }
+  header .logo img {
+    width: 52px;
+    height: 50px;
+  }
+  header .btn {
+    padding-inline: 12px;
+    min-height: 44px;
+  }
+  header .hamb {
+    min-height: 44px;
+    min-width: 36px;
+  }
+  .hero {
+    display: block;
+    min-height: 0;
+  }
+  .heroInner {
+    padding: 32px 0 clamp(200px, 54vw, 335px);
+  }
+  .pitch {
+    width: 100%;
+    max-width: none;
+  }
+  .pitch h1 {
+    font-size: clamp(35px, 10.6vw, 44px);
+    line-height: 1.05;
+  }
+  .pitch small {
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    margin-bottom: 16px;
+  }
+  .pitch small:before {
+    width: 20px;
+  }
+  .pitch p {
+    font-size: 15px;
+    margin: 14px 0 0;
+    max-width: 360px;
+  }
+  .pitch .actions {
+    gap: 16px;
+  }
+  .pitch .btn,
+  .pitch .whats-link {
+    font-size: 13px;
+    min-height: 44px;
+  }
+  .scape {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: clamp(230px, 63vw, 395px);
+    margin: 0;
+  }
+  .scape img {
+    object-position: 100% 50%;
+  }
+  .hero:after {
+    background: linear-gradient(
+        0deg,
+        #0c211a80,
+        transparent 13%,
+        transparent 62%,
+        #0c211a 97%
+      )
+      bottom/100% clamp(230px, 63vw, 395px) no-repeat;
+  }
+  .floating {
+    margin-top: -28px;
+  }
+  .floating .searchbox {
+    padding: 10px;
+    border-radius: 18px;
+  }
+  .fields label {
+    min-height: 56px;
+    padding: 8px;
+    gap: 7px;
+  }
+  .fields .btn {
+    min-height: 52px;
+  }
+  .fields span {
+    font-size: 12px;
+  }
+  .fields label + label:before {
+    display: none;
+  }
+  .fields label {
+    border-bottom: 1px solid #e5e9e6;
+    border-radius: 0;
+  }
+  .trust {
+    gap: 14px 8px;
+    padding: 24px 0;
+  }
+  .panel .drive-photo img {
+    height: 72px;
+  }
+  dialog:has(.split),
+  dialog.journey-picker,
+  .listing dialog {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 22px 22px 0 0;
+    margin: auto 0 0;
+    max-height: 95dvh;
+  }
+  .picker-inner {
+    padding: 16px 12px calc(18px + env(safe-area-inset-bottom));
+  }
+  .listing .tools {
+    top: 64px;
+  }
+  .panel .booking .fields {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .lead input,
+  .lead select,
+  .lead textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 620px) {
+  #cars .cards,
+  #cars .listing .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #cars article > :is(small, h3, .spec, .between, .quote-caption) {
+    margin-inline: 16px;
+  }
+  #cars .tabs,
+  .tabs {
+    gap: 18px;
+  }
+}
+@media (max-width: 389px) {
+  header .brand-row {
+    gap: 4px;
+  }
+  header .city-trigger {
+    font-size: 12px;
+  }
+  header .city-trigger svg:first-child,
+  header .btn svg {
+    display: none;
+  }
+  .pitch .actions {
+    gap: 10px;
+  }
+  .pitch .btn,
+  .pitch .whats-link {
+    font-size: 12px;
+  }
+  .pitch .whats-link svg {
+    width: 16px;
+  }
+  .trust div {
+    font-size: 11px;
+  }
+}
+@media (max-height: 540px) {
+  .listing aside {
+    position: static;
+    max-height: none;
+  }
+  .listing .tools {
+    position: static;
+  }
+}
+/* Keep the entire vehicle in frame through zoom and orientation changes. */
+@media (min-width: 1800px) {
+  .hero .scape {
+    width: min(100%, 1880px);
+    left: 50%;
+    transform: translateX(-50%);
+    mask-image: linear-gradient(90deg, transparent, #000 15% 97%, transparent);
+  }
+  .hero:after {
+    background: linear-gradient(
+      90deg,
+      #061611 0%,
+      #061611e8 calc(50% - 530px),
+      #071d17b0 calc(50% - 175px),
+      transparent calc(50% + 200px)
+    );
+  }
+}
+@media (max-width: 960px) {
+  .listing .tools {
+    top: 68px;
+  }
+  header nav.opened {
+    max-height: calc(100dvh - 150px);
+  }
+  .fields label:has(select) strong {
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .hero .scape {
+    height: 59vw;
+  }
+  .hero:after {
+    background-size: 100% 59vw;
+  }
+  .hero .heroInner {
+    padding-bottom: 51vw;
+  }
+  .hero .pitch p {
+    margin-bottom: 0;
+  }
+  .listing .tools {
+    top: 64px;
+  }
+  .floating .fields label {
+    background: #f6f9f7;
+    border-radius: 10px;
+  }
+  .hero .pitch .actions {
+    margin-top: 0;
+  }
+  .hero .pitch .whats-link {
+    min-height: 44px;
+  }
+  .journey-nav a {
+    min-width: 0;
+  }
+  .journey-nav a:hover {
+    color: var(--green);
+  }
+}
+@media (max-height: 540px) {
+  .listing .tools {
+    position: static;
+  }
+}
+/* Second pass: vehicle galleries, wayfinding and compact screens */
+.pick-group button svg:only-child {
+  margin-left: 0;
+}
+.pick-group button {
+  line-height: 1.35;
+  min-height: 46px;
+}
+.picker-inner .pick-time input {
+  max-width: 52%;
+}
+.picker-inner .pick-time {
+  gap: 8px;
+}
+.mega summary svg {
+  color: var(--green);
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+}
+.mega details {
+  border: 0;
+}
+.mega summary {
+  margin-bottom: 12px;
+  list-style: none;
+}
+.mega details a {
+  padding-block: 6px;
+  display: block;
+}
+section.ending .actions button:not(.btn),
+section.ending .actions a:not(.btn) {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+section.ending .actions button:not(.btn):hover {
+  color: var(--lime);
+}
+.card-gallery {
+  position: relative;
+  isolation: isolate;
+}
+.card-gallery .car-shot {
+  width: 100%;
+  touch-action: pan-y;
+}
+.photo-pages {
+  display: flex;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+}
+.photo-pages button {
+  height: 44px;
+  width: 32px;
+  display: grid;
+  place-items: center;
+}
+.photo-pages button:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #ffffffb0;
+  border-radius: 9px;
+  box-shadow:
+    0 0 0 1px #06171242,
+    0 1px 5px #07171180;
+}
+.photo-pages button[aria-pressed="true"]:before {
+  background: white;
+  width: 18px;
+}
+.refine {
+  padding: 0;
+  border: none;
+}
+.refine summary {
+  color: var(--deep);
+  font-size: 14px;
+}
+.refine label {
+  display: block;
+  margin-top: 12px;
+}
+.branch-page .pair {
+  align-items: start;
+}
+.branch-page .pair > div:first-child {
+  padding-top: 16px;
+}
+.branch-page h2 svg {
+  color: var(--green);
+  width: 0.83em;
+  margin-right: 8px;
+}
+.branch-page iframe {
+  border-radius: 18px;
+  background: var(--mint);
+}
+.branch-page .pair > div:last-child {
+  background: #f5f8f6;
+  padding: clamp(18px, 2vw, 32px);
+  border-radius: 24px;
+}
+html.night body .branch-page .pair > div:first-child :is(a, h2 svg) {
+  color: var(--accent);
+}
+.branch-page .pair > div:first-child a:hover {
+  text-decoration: underline;
+}
+html body #main .branch-page .pair > div:last-child .lead {
+  box-shadow: none;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.branch-page .pair h3 {
+  margin: 0 0 20px;
+}
+.travel-journal .cards img {
+  aspect-ratio: 1.55;
+  object-fit: cover;
+}
+.travel-journal .cards h3 {
+  line-height: 1.25;
+}
+:is(.branch-page, .travel-journal) .tabs button {
+  min-height: 44px;
+}
+#cars article button:not(.btn):focus-visible,
+.photo-pages button:focus-visible {
+  outline-offset: -3px;
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+  header .brand-row {
+    gap: 8px;
+  }
+  header .brand-row .city-trigger {
+    display: flex;
+    font-size: 12px;
+  }
+  header .brand-row .city-trigger svg:first-child,
+  header .btn svg {
+    display: none;
+  }
+  header .wrap.between {
+    gap: 8px;
+  }
+  header .wrap nav {
+    gap: 10px;
+  }
+  header .logo img {
+    width: 54px;
+  }
+}
+@media (max-width: 960px) {
+  .mega details summary {
+    padding-block: 8px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .mega summary:after {
+    content: "+";
+    margin-left: auto;
+  }
+  .mega details[open] summary:after {
+    content: "-";
+  }
+  .mega details {
+    padding-block: 0;
+  }
+  .mega details summary {
+    margin-bottom: 0;
+  }
+  .mega details a {
+    padding-left: 26px;
+  }
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  .hero .scape img {
+    object-position: 88% 50%;
+  }
+  .hero:after {
+    background: linear-gradient(
+      90deg,
+      #041611f7 3%,
+      #061812d6 33%,
+      #081c1659 63%,
+      transparent 86%
+    );
+  }
+  .pitch p {
+    max-width: 290px;
+  }
+}
+@media (max-width: 700px) {
+  .hero .scape {
+    height: 56vw;
+  }
+  .hero:after {
+    background-size: 100% 56vw;
+  }
+  .hero .heroInner {
+    padding-bottom: 51vw;
+  }
+  .hero .pitch .actions {
+    margin-top: 6px;
+  }
+  .hero .pitch small {
+    font-size: 10px;
+  }
+  .photo-pages button {
+    width: 44px;
+  }
+  .photo-pages button:before {
+    width: 10px;
+    height: 10px;
+  }
+  .listing .tools button {
+    min-height: 44px;
+  }
+  .branch-page .pair > div:first-child {
+    padding-top: 0;
+  }
+  .foot .logo {
+    width: max-content;
+  }
+  .panel .booking .stickyPanel {
+    display: contents;
+  }
+  .panel .booking .searchbox,
+  .panel .booking .fields {
+    display: contents;
+  }
+  .panel .booking .fields .btn {
+    position: sticky;
+    bottom: 4px;
+    z-index: 1;
+    box-shadow: 0 0 0 6px white;
+  }
+  .panel .booking .fields label {
+    grid-area: auto;
+    background: #f4f8f6;
+    border-radius: 10px;
+  }
+  .panel .booking {
+    gap: 10px;
+  }
+  .panel .booking .stickyPanel > p {
+    margin: 0;
+  }
+}
+
+/* Rental storefront */
+body:has(#main, .renter) {
+  --green: #117a41;
+  --deep: #0a4a28;
+  --line: #e4e7e6;
+  --body: #444b47;
+  --mint: #eff8f2;
+  --raised: 0 8px 28px #15271f12;
+  --corner: 16px;
+  --gap: 20px;
+  color: #191c1a;
+  .wrap {
+    max-width: none;
+  }
+  header .wrap {
+    min-height: 68px;
+    max-width: none;
+  }
+  header .logo img {
+    width: 54px;
+    height: 52px;
+  }
+  .brand-name {
+    font-weight: 850;
+    font-size: 21px;
+    letter-spacing: -0.05em;
+    color: var(--green);
+    white-space: nowrap;
+    margin-left: -14px;
+  }
+  header .btn,
+  .btn,
+  .fields .btn,
+  #cars article .btn {
+    background: var(--green);
+    border-radius: 32px;
+    min-height: 44px;
+    font-weight: 600;
+  }
+  .btn:hover,
+  #cars article .btn:hover,
+  header .btn:hover {
+    background: var(--deep);
+  }
+  h1,
+  h2,
+  h3,
+  .intro h1 {
+    font-family: inherit;
+    letter-spacing: -0.03em;
+    font-weight: 650;
+  }
+  h1 {
+    font-size: clamp(28px, 3vw, 40px);
+  }
+  h2,
+  .pair h2,
+  #cars h2,
+  .types h2 {
+    font-size: clamp(22px, 2.25vw, 32px);
+    line-height: 1.22;
+  }
+  section.wrap {
+    padding-block: clamp(30px, 3.2vw, 48px);
+  }
+  .rental-start {
+    background: linear-gradient(#f6f6f6 72%, white);
+    text-align: center;
+    overflow: clip;
+    padding-top: clamp(35px, 4vw, 64px);
+  }
+  .intro h1 {
+    font-size: clamp(32px, 3.35vw, 48px);
+    line-height: 1.18;
+    margin: 0;
+    color: #161916;
+  }
+  .intro p {
+    color: #515751;
+    font-size: 16px;
+    margin: 14px auto 0;
+    max-width: none;
+  }
+  .postcards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: clamp(255px, 22vw, max(345px, 19vw));
+    margin: 35px auto 0;
+    position: relative;
+    container-type: inline-size;
+  }
+  .postcards img {
+    flex: none;
+    width: 18cqw;
+    height: 100%;
+    margin: 0 -1.1cqw;
+    border: 6px solid white;
+    border-radius: 28px;
+    object-fit: cover;
+    transform: rotate(-12deg);
+    box-shadow: var(--raised);
+  }
+  .postcards img:nth-child(even) {
+    transform: rotate(12deg);
+  }
+  .postcards img:nth-child(4) {
+    object-position: 68% center;
+    transform: rotate(6deg) translateY(-6%);
+    z-index: 1;
+    width: 21cqw;
+  }
+  .postcards img:nth-child(3) {
+    object-position: 45% center;
+  }
+  .floating {
+    position: relative;
+    z-index: 2;
+    max-width: none;
+    margin-top: min(-112px, -5.8vw);
+  }
+  .pickup-options,
+  .place-modes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 32px 32px 0 0;
+    width: 92%;
+    margin: auto;
+  }
+  .pickup-options button,
+  .place-modes button {
+    flex: 1;
+    min-height: 48px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: 550;
+    color: #242c27;
+  }
+  .pickup-options svg {
+    width: 19px;
+  }
+  .place-modes {
+    width: 100%;
+    padding: 12px 0 0;
+  }
+  .place-modes button {
+    font-size: 14px;
+    min-height: 40px;
+  }
+  .pickup-options button:hover,
+  .place-modes button:hover {
+    background: var(--mint);
+  }
+  .pickup-options .chosen,
+  .pickup-options .chosen:hover,
+  .place-modes [aria-pressed="true"] {
+    background: var(--green);
+    color: white;
+  }
+  .floating .searchbox {
+    border: 0;
+    box-shadow: 0 12px 38px #2424211c;
+    border-radius: 32px;
+    padding: 13px 24px 48px;
+  }
+  .fields .btn {
+    min-height: 52px;
+  }
+  .floating .trust {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    padding: 0 12px 14px;
+    border: 0;
+  }
+  .floating .trust div {
+    font-weight: 450;
+    font-size: 13px;
+  }
+  .trust svg {
+    width: 17px;
+    height: 17px;
+  }
+  .search-links .actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    margin: 14px auto 0;
+  }
+  .search-links :is(.btn, .whats-link) {
+    background: none;
+    box-shadow: none;
+    color: var(--green);
+    padding: 0;
+    font-size: 14px;
+    min-height: 40px;
+  }
+  .search-links svg {
+    width: 18px;
+    color: inherit;
+  }
+  .search-links a:hover {
+    text-decoration: underline;
+  }
+  .types,
+  #main .types + .tint #cars > h2,
+  .types + .tint #cars > p {
+    text-align: center;
+  }
+  .types > p {
+    margin-inline: auto;
+  }
+  .types + .tint {
+    background: #fafafa;
+  }
+  .categories a {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--corner);
+  }
+  #cars .cards,
+  #cars .listing .cards {
+    gap: var(--gap);
+  }
+  #cars .cards article {
+    border-radius: var(--corner);
+    box-shadow: none;
+    padding-bottom: 14px;
+  }
+  #cars .car-shot {
+    border-radius: 15px 15px 0 0;
+  }
+  #cars .car-shot .vehicle {
+    aspect-ratio: 1.65;
+  }
+  #cars article h3,
+  #cars .listing article h3 {
+    font-size: 20px;
+    font-weight: 650;
+  }
+  .listing .tools,
+  .listing aside,
+  .board,
+  .lead,
+  dialog,
+  dialog:has(.compact),
+  .renter .board,
+  .journey-picker[open],
+  .post,
+  .pair > .photo,
+  .searchbox {
+    border-radius: var(--corner);
+    box-shadow: var(--raised);
+    border: 1px solid var(--line);
+  }
+  .renter,
+  .tint:has(.steps) {
+    background: #f7f8f9;
+  }
+  .panel .switch,
+  .panel .switch button {
+    border-radius: 24px;
+  }
+  .panel .switch button[aria-pressed="true"] {
+    background: var(--green);
+    color: white;
+  }
+  .panel h2,
+  .compact h2,
+  .renter h2 {
+    font-size: clamp(22px, 2vw, 28px);
+  }
+  .panel .drive-photo,
+  .host-band,
+  footer.dark,
+  .renter > aside {
+    background: var(--deep);
+  }
+  .lead :is(input, select, textarea),
+  .auth-form :is(input, select),
+  .desk :is(input, select) {
+    border-radius: 10px;
+  }
+  .pair p,
+  .board p,
+  footer p,
+  .lead p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  @media (max-width: 1350px) {
+    .brand-name {
+      display: none;
+    }
+  }
+  @media (max-width: 960px) {
+    header {
+      background: var(--deep);
+      color: white;
+    }
+    header .wrap {
+      min-height: 60px;
+    }
+    header .city-trigger,
+    header .hamb,
+    header .hamb svg,
+    header .city-trigger svg {
+      color: white;
+    }
+    header .btn {
+      background: #ffffff20;
+      border: 1px solid #ffffff60;
+      color: white;
+    }
+    header nav.opened {
+      color: #191c1a;
+    }
+    .floating .trust {
+      gap: 12px;
+    }
+    .floating .trust div {
+      font-size: 11px;
+    }
+    .postcards img {
+      width: 24cqw;
+    }
+    .postcards img:nth-child(4) {
+      width: 29cqw;
+    }
+    .postcards img:first-child,
+    .postcards img:last-child {
+      display: none;
+    }
+  }
+  @media (max-width: 700px) {
+    --gap: 14px;
+    --corner: 14px;
+    .rental-start {
+      padding-top: 22px;
+    }
+    .intro h1 {
+      font-size: clamp(18px, 5.25vw, 26px);
+    }
+    .intro p {
+      font-size: 13px;
+      margin: 8px auto 0;
+      line-height: 1.45;
+      max-width: 345px;
+    }
+    .postcards {
+      height: clamp(145px, 37vw, 200px);
+      margin-top: 18px;
+    }
+    .postcards img {
+      width: 33cqw;
+      border: 3px solid white;
+      border-radius: 15px;
+    }
+    .postcards img:nth-child(4) {
+      width: 40cqw;
+    }
+    .floating {
+      margin-top: -42px;
+    }
+    .pickup-options {
+      width: 100%;
+      border-radius: 20px 20px 0 0;
+      padding: 9px 7px;
+      gap: 2px;
+    }
+    .pickup-options button {
+      flex-direction: column;
+      font-size: clamp(11px, 3vw, 14px);
+      line-height: 1.2;
+      gap: 4px;
+      border-radius: 13px;
+      min-height: 54px;
+    }
+    .pickup-options svg {
+      height: 18px;
+    }
+    .floating .searchbox {
+      padding: 2px 12px 12px;
+      border-radius: 0 0 20px 20px;
+    }
+    .floating .trust {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: static;
+      padding: 18px 0 0;
+      gap: 10px 4px;
+      text-align: left;
+    }
+    .floating .fields label {
+      min-height: 54px;
+    }
+    .fields .btn {
+      min-height: 48px;
+    }
+    .search-links .actions {
+      gap: 15px;
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .search-links :is(.btn, .whats-link) {
+      font-size: 12px;
+      width: auto;
+    }
+    .place-modes button {
+      font-size: 12px;
+    }
+  }
+}
+
+body:has(#main, .renter) {
+  .intro h1 span {
+    display: block;
+  }
+  .floating .fields {
+    text-align: left;
+  }
+  .postcards img:nth-child(4) {
+    align-self: flex-start;
+    height: 85%;
+    object-position: 70% 80%;
+  }
+  .btn.light,
+  .dark .btn.light,
+  .host-band .btn {
+    background: white;
+    color: var(--deep);
+  }
+  .btn.light:hover,
+  .host-band .btn:hover {
+    background: var(--mint);
+    color: var(--deep);
+  }
+  #cars .listing article > :is(small, h3, .spec, .between, .quote-caption) {
+    margin-inline: 14px;
+  }
+  .types + .tint #cars > small {
+    display: block;
+    text-align: center;
+  }
+  @media (max-width: 960px) {
+    header .logo img {
+      background: white;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+    header .wrap {
+      height: 60px;
+    }
+    .intro h1 span {
+      display: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .floating .fields label {
+      padding-inline: 10px;
+    }
+    .place-modes {
+      gap: 2px;
+    }
+    .place-modes button {
+      padding: 0 3px;
+    }
+  }
+}
+body:has(#main) {
+  #cars .tabs {
+    gap: 10px;
+    justify-content: safe center;
+    padding: 5px 0;
+    border: 0;
+  }
+  #cars .tabs button {
+    flex: none;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: white;
+    color: #202622;
+  }
+  #cars .tabs button:hover {
+    background: var(--mint);
+  }
+  #cars .tabs button.active {
+    background: #191c1a;
+    border-color: #191c1a;
+    color: white;
+  }
+  footer.dark {
+    background: #101512;
+  }
+}
+/* Keep sideways gestures inside scrollable controls, including on touchscreens. */
+html {
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+body {
+  overflow-x: clip;
+}
+.photo-track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  height: 100%;
+  animation: photo-glide 58s linear infinite;
+}
+.photo-set {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 100%;
+}
+@keyframes photo-glide {
+  from {
+    transform: translateX(25%);
+  }
+  to {
+    transform: translateX(-25%);
+  }
+}
+.photo-toggle {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  background: #10261ee0;
+  color: white;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-track {
+    animation: none;
+    transform: translateX(25%);
+  }
+  .photo-toggle {
+    display: none;
+  }
+}
+.postcards .photo-toggle svg {
+  color: white;
+  fill: currentColor;
+  width: 18px;
+  height: 18px;
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #151719;
+  color: white;
+}
+.theme-toggle svg {
+  width: 19px;
+  height: 19px;
+  color: inherit;
+}
+.theme-toggle:hover {
+  box-shadow: 0 0 0 3px #859b9266;
+}
+.night .theme-toggle {
+  background: #fff;
+  color: #131515;
+}
+@media (max-width: 1440px) {
+  body:has(#main) header .brand-name {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  body:has(#main) header .wrap {
+    gap: 4px;
+    width: calc(100% - 16px);
+  }
+  header .brand-row {
+    gap: 4px;
+  }
+  header .city-trigger svg:first-child,
+  header .btn svg {
+    display: none;
+  }
+  body:has(#main) header .btn {
+    padding-inline: 10px;
+  }
+  header .city-trigger {
+    max-width: 30vw;
+    overflow: hidden;
+  }
+}
+@media (max-width: 355px) {
+  body:has(#main) header .logo img {
+    width: 36px;
+    height: 36px;
+  }
+  header .city-trigger svg {
+    display: none;
+  }
+  header .theme-toggle {
+    width: 34px;
+    height: 34px;
+  }
+}
+html.night body:has(#main, .renter) {
+  color-scheme: dark;
+  --line: #404346;
+  --body: #d2d4d5;
+  --mint: #25372e;
+  --surface: #1c1e20;
+  --ink: #fafafa;
+  --accent: #81e6ab;
+  color: var(--ink);
+  background: #0d0e10;
+  :is(
+    .rental-start,
+    .types,
+    .tint,
+    .types + .tint,
+    .renter,
+    .desk,
+    main,
+    section.wrap
+  ) {
+    background: transparent;
+  }
+  :is(
+    header,
+    header nav.opened,
+    .mega,
+    .member-pop,
+    .searchbox,
+    .floating .searchbox,
+    .pickup-options,
+    .place-modes,
+    .listing aside,
+    .listing .tools,
+    .bottom,
+    .lead,
+    .board,
+    dialog,
+    .panel,
+    .compact,
+    .stickyPanel,
+    .journey-picker,
+    .post,
+    .categories a,
+    .branch-page .pair > div:last-child,
+    .booking,
+    .auth-form,
+    .pick-group,
+    .pick-time,
+    .switch,
+    .panel .switch,
+    .renter .board,
+    :where(#cars) .cards article,
+    :where(#cars) .tabs button
+  ) {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    summary,
+    label,
+    strong,
+    header a,
+    header button,
+    .intro h1,
+    .fields strong,
+    .fields strong.muted,
+    .trust div,
+    .pickup-options button,
+    .place-modes button,
+    .tabs button,
+    .switch button,
+    .listing button,
+    .journey-picker button,
+    .panel button,
+    .member,
+    .categories a,
+    .btn
+  ) {
+    color: var(--ink);
+  }
+  :is(p, li, .intro p, .fields span, .spec, .crumb, .crumb a, .quote-caption) {
+    color: var(--body);
+  }
+  :is(
+    small,
+    .search-links a,
+    .search-links .btn,
+    .search-links .whats-link,
+    .city-trigger,
+    .support-link,
+    .fields svg,
+    .pick-group svg,
+    .mega summary,
+    header nav a.active,
+    :where(#cars) article small,
+    .tabs button.active,
+    .bottom a
+  ) {
+    color: var(--accent);
+  }
+  :is(
+    input,
+    select,
+    textarea,
+    .fields label,
+    .auth-option,
+    .panel .auth-form .auth-option
+  ) {
+    background: #272a2d;
+    color: var(--ink);
+    border-color: #525659;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: #b4bbbf;
+  }
+  :is(
+    .fields label:hover,
+    .fields label:focus-within,
+    .pick-group button:hover,
+    .pickup-options button:hover,
+    .place-modes button:hover,
+    .categories a:hover
+  ) {
+    background: #324039;
+  }
+  :is(
+    .btn:not(.light),
+    .pickup-options .chosen,
+    .place-modes [aria-pressed="true"],
+    :where(#cars) .tabs button.active,
+    .panel .switch button[aria-pressed="true"]
+  ) {
+    background: #10743e;
+    color: white;
+  }
+  .search-links .btn {
+    background: transparent;
+    color: var(--accent);
+  }
+  .btn.light,
+  .host-band .btn {
+    color: #103c27;
+    background: white;
+  }
+  .calendar-days button:disabled {
+    color: #989da1;
+  }
+  .categories img,
+  header .logo img {
+    background: white;
+    mix-blend-mode: normal;
+    border-radius: 10px;
+  }
+  .postcards img {
+    border-color: #34373a;
+  }
+  button.theme-toggle,
+  button.theme-toggle svg {
+    background: white;
+    color: #131515;
+  }
+}
+header .theme-toggle svg {
+  color: white;
+}
+html.night body:has(#main, .renter) {
+  header button.theme-toggle svg {
+    color: #131515;
+  }
+  #cars .itinerary,
+  #cars .itinerary button,
+  .pick-group button[aria-pressed="true"],
+  .calendar-days .in-range:not([aria-pressed="true"]) {
+    background: #204332;
+    color: #eefff6;
+  }
+  #cars .tabs button.active {
+    background: #10743e;
+    color: white;
+  }
+  .trust svg,
+  .fields label svg,
+  .pick-group button svg {
+    color: var(--accent);
+  }
+  .search-links a.btn {
+    background: transparent;
+    color: var(--accent);
+  }
+}
+/* Let wide layouts grow with the viewport while retaining browser zoom. */
+@media (min-width: 1440px) {
+  body:has(#main, .renter) {
+    --gap: clamp(20px, 1.4vw, 46px);
+    --page-text: clamp(16px, 0.95rem + 0.16vw, 24px);
+    font-size: var(--page-text);
+    .wrap > p,
+    .pair p,
+    .board p,
+    .lead p,
+    footer p,
+    .intro p {
+      font-size: var(--page-text);
+    }
+    header .wrap {
+      min-height: clamp(68px, 4.3vw, 104px);
+    }
+    header .logo img {
+      width: clamp(54px, 3.5vw, 90px);
+      height: auto;
+    }
+    header nav a,
+    header nav button,
+    .city-trigger,
+    .member,
+    .btn,
+    .fields label strong,
+    .fields label span,
+    .trust div,
+    .pickup-options button,
+    .categories a,
+    .spec,
+    footer a,
+    .listing aside label,
+    .tabs button {
+      font-size: clamp(14px, 0.73rem + 0.23vw, 22px);
+    }
+    .intro h1 {
+      font-size: clamp(48px, 2rem + 1.1vw, 88px);
+    }
+    h2,
+    .types h2,
+    #cars h2,
+    .pair h2 {
+      font-size: clamp(32px, 1.3rem + 0.8vw, 58px);
+    }
+    section.wrap {
+      padding-block: clamp(48px, 3.25vw, 112px);
+    }
+    .listing {
+      grid-template-columns: clamp(220px, 14vw, 420px) minmax(0, 1fr);
+    }
+    #cars .listing .cards {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(clamp(330px, 15vw, 560px), 1fr)
+      );
+    }
+    #cars:not(:has(.listing)) .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    #cars article h3,
+    #cars .listing article h3 {
+      font-size: clamp(20px, 1.1vw, 31px);
+    }
+    .floating .fields label {
+      min-height: clamp(64px, 4vw, 116px);
+    }
+    .floating .fields .btn,
+    .pickup-options button {
+      min-height: clamp(52px, 3.2vw, 96px);
+    }
+    .floating .searchbox {
+      padding: 1vw 1.6vw max(48px, 2.6vw);
+    }
+    .types + .tint #cars > p {
+      margin-inline: auto;
+    }
+    .categories img {
+      width: 100%;
+      height: auto;
+    }
+  }
+}
+@media (min-width: 2300px) {
+  body:has(#main) #cars:not(:has(.listing)) .cards {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1440px) {
+  body:has(#main) #cars > .itinerary {
+    max-inline-size: none;
+  }
+  body:has(#main) header nav {
+    gap: clamp(24px, 2.5vw, 96px);
+  }
+}
+.language-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: none;
+  position: relative;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.renter .language-choice {
+  color: white;
+}
+html:is(:lang(gu), :lang(hi))
+  body:has(#main, .renter)
+  :is(
+    h1,
+    h2,
+    h3,
+    small,
+    .btn,
+    .intro h1,
+    .fields strong,
+    header a,
+    header button
+  ) {
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+@media (max-width: 1580px) {
+  body:has(#main) header .brand-name {
+    display: none;
+  }
+}
+@media (max-width: 1350px) {
+  body:has(#main) header .wrap {
+    gap: 8px;
+  }
+  body:has(#main) header nav:not(.opened) {
+    gap: 12px;
+  }
+}
+@media (min-width: 961px) and (max-width: 1200px) {
+  header .language-choice span,
+  header .city-trigger svg:first-child {
+    display: none;
+  }
+  body:has(#main) header .brand-row {
+    gap: 4px;
+  }
+  body:has(#main) header .btn {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 960px) {
+  header .language-choice {
+    color: white;
+    border-color: #ffffff66;
+  }
+}
+@media (max-width: 520px) {
+  header .language-choice {
+    min-width: 36px;
+    padding: 0;
+    border: none;
+  }
+  header .language-choice span {
+    display: none;
+  }
+  body:has(#main) header .wrap {
+    gap: 3px;
+  }
+  body:has(#main) header .theme-toggle {
+    width: 34px;
+    height: 34px;
+  }
+  body:has(#main) header .btn {
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
+  body:has(#main) header .brand-row {
+    min-width: 0;
+  }
+  header .city-trigger {
+    min-width: 0;
+  }
+}
+@media (max-width: 380px) {
+  header .city-trigger svg {
+    display: none;
+  }
+  body:has(#main) header .logo img {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Paint the canvas before the page-specific selectors can match. */
+html.night {
+  background: #0d0e10;
+  color-scheme: dark;
+}
+html.night body:has(#main) .dark.host-band {
+  background: transparent;
+}
+html.night #main .dark.host-band > section.wrap {
+  background: transparent;
+}
+html.night #main .dark .btn.light {
+  background: #fff;
+  color: #103c27;
+}
+html.night #main .dark .btn.light:hover {
+  background: #dcf7e7;
+}
+html.night #main .dark .btn.light svg {
+  color: inherit;
+}
+/* Frame the original photography by subject, independently of text height. */
+body:has(#main, .renter) {
+  .pair > img.photo {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center var(--portrait-y, 52%);
+    border: 0;
+    border-radius: clamp(14px, 1.25vw, 24px);
+    box-shadow: 0 5px 20px #1022180d;
+  }
+  .photo[src$="/host.webp"] {
+    --portrait-y: 3%;
+    object-position: center var(--portrait-y);
+  }
+  .photo[src$="/trip.webp"] {
+    --portrait-y: 18%;
+    object-position: center var(--portrait-y);
+  }
+  .photo[src$="/airport.webp"] {
+    --portrait-y: 12%;
+    object-position: center var(--portrait-y);
+  }
+  .photo[src$="/sunset.webp"] {
+    --portrait-y: 86%;
+    object-position: center var(--portrait-y);
+  }
+
+  .cards a img.photo,
+  .travel-journal .cards img.photo {
+    aspect-ratio: 1.44;
+    height: auto;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+  .postcards img[src$="/airport.webp"] {
+    object-position: 39% 12%;
+  }
+  .postcards img[src$="/sunset.webp"] {
+    object-position: 45% 85%;
+  }
+  .postcards img[src$="/trip.webp"] {
+    object-position: 40% 15%;
+  }
+  #cars .car-shot .vehicle,
+  .rental-record img,
+  .drive-photo img,
+  .choice img {
+    object-fit: cover;
+    object-position: 50% var(--subject-y, 65%);
+  }
+  #cars .car-shot .vehicle,
+  .rental-record img {
+    aspect-ratio: 1.12;
+    height: auto;
+  }
+  #cars .car-shot:hover .vehicle {
+    transform: scale(1.012);
+  }
+  img:is(
+    [src$="/auto2.webp"],
+    [src$="/auto9.webp"],
+    [src$="/auto13.webp"],
+    [src$="/auto16.webp"],
+    [src$="/auto20.webp"],
+    [src$="/auto27.webp"],
+    [src$="/auto31.webp"]
+  ) {
+    --subject-y: 32%;
+  }
+  img:is(
+    [src$="/auto5.webp"],
+    [src$="/auto8.webp"],
+    [src$="/auto12.webp"],
+    [src$="/auto14.webp"],
+    [src$="/auto17.webp"],
+    [src$="/auto22.webp"],
+    [src$="/auto26.webp"],
+    [src$="/auto30.webp"],
+    [src$="/auto33.webp"]
+  ) {
+    --subject-y: 98%;
+  }
+  .booking img.vehicle {
+    display: block;
+    width: min(100%, 54vh);
+    height: auto;
+    aspect-ratio: 1;
+    margin-inline: auto;
+    object-fit: contain;
+    border-radius: 16px;
+  }
+  .booking button img,
+  .choice img {
+    aspect-ratio: 1;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  @media (min-width: 701px) {
+    .panel .drive-photo img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.12;
+      border-radius: 14px;
+    }
+  }
+  @media (max-width: 700px) {
+    .pair > img.photo {
+      aspect-ratio: 1.22;
+    }
+    .panel .drive-photo img {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+    }
+  }
+}
+html.night body:has(#main, .renter) :is(button.save-car, .panel button.close) {
+  background: #171c1def;
+  color: #fff;
+  border: 1px solid #ffffff65;
+}
+html.night body:has(#main, .renter) button.save-car[aria-pressed="true"] {
+  color: #85eab0;
+}
+/* Compact vehicle catalogue. Keep the card width close to the source photos. */
+body:has(#main, .renter) {
+  #cars .cards,
+  #cars .listing .cards {
+    gap: clamp(14px, 1.1vw, 26px);
+    justify-content: center;
+  }
+  #cars .cards article {
+    container-type: inline-size;
+    padding-bottom: 12px;
+    min-width: 0;
+    border-radius: 16px;
+  }
+  #cars .card-gallery {
+    margin: 8px 8px 0;
+    border-radius: 11px;
+    overflow: hidden;
+  }
+  #cars .card-gallery .car-shot {
+    width: 100%;
+    border-radius: 11px;
+  }
+  #cars .car-shot .vehicle {
+    aspect-ratio: 1.32;
+    object-position: 50% var(--subject-y, 62%);
+  }
+  #cars .cards article > :is(small, h3, .spec, .between, .quote-caption) {
+    margin-inline: 14px;
+  }
+  #cars .cards article > small {
+    margin-top: 12px;
+    font-size: 11px;
+  }
+  #cars .cards article h3 {
+    font-size: clamp(17px, 5.6cqw, 21px);
+    margin-block: 4px 7px;
+    line-height: 1.25;
+  }
+  #cars .cards .spec {
+    font-size: 14px;
+    gap: 3px 6px;
+    margin-bottom: 12px;
+  }
+  #cars .cards .quote-caption {
+    font-size: 13px;
+  }
+  #cars .cards article .between {
+    padding-top: 8px;
+    margin-top: 8px;
+    gap: 4px;
+  }
+  #cars .cards article .between button {
+    font-size: 14px;
+    min-height: 40px;
+  }
+  #cars .cards article .btn {
+    padding: 8px 14px;
+  }
+  #cars .cards .save-car {
+    width: 36px;
+    height: 36px;
+    right: 16px;
+    top: 16px;
+  }
+  .booking img.vehicle {
+    width: min(100%, 46vh, 420px);
+  }
+  .rental-record img {
+    width: min(30%, 155px);
+  }
+  @container (max-width:300px) {
+    #cars .cards article .between button {
+      font-size: 13px;
+    }
+    #cars .cards article .btn {
+      padding-inline: 10px;
+    }
+    #cars .cards article .btn svg {
+      display: none;
+    }
+    #cars .cards article .spec {
+      font-size: 13px;
+    }
+  }
+  @media (min-width: 961px) {
+    #cars:not(:has(.listing)) .cards {
+      grid-template-columns: repeat(3, minmax(0, 380px));
+    }
+    #cars .listing .cards {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 282px), 1fr));
+    }
+  }
+  @media (min-width: 1770px) {
+    #cars:not(:has(.listing)) .cards {
+      grid-template-columns: repeat(6, minmax(0, 410px));
+    }
+    #cars .listing .cards {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(clamp(278px, 13vw, 388px), 1fr)
+      );
+    }
+  }
+  @media (max-width: 620px) {
+    #cars .cards,
+    #cars .listing .cards {
+      grid-template-columns: minmax(0, 360px);
+    }
+    #cars .car-shot .vehicle {
+      aspect-ratio: 1.38;
+    }
+  }
+}
+html.night #main #cars article .between button:not(.btn) {
+  color: #86e9b2;
+}
+
+/* Keep the two shortcuts aligned and leave room around the arrow. */
+#main .search-links .actions {
+  gap: 8px 22px;
+  flex-wrap: wrap;
+  padding-inline: 12px;
+}
+#main .search-links .actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+#main .search-links .actions a.btn {
+  background: #10743e;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 24px;
+  text-decoration: none;
+}
+#main .search-links .actions a.btn:hover {
+  background: #095c30;
+}
+#main .search-links .actions a svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+@media (max-width: 520px) {
+  #main .search-links .actions {
+    column-gap: 14px;
+  }
+  #main .search-links .actions a {
+    gap: 5px;
+    font-size: 13px;
+  }
+  #main .search-links .actions a.btn {
+    padding-inline: 14px;
+  }
+}
+
+/* Shared rental enquiry panel and consent controls */
+html.night #main .guide .quote-section {
+  background: #141618;
+  border-color: var(--line);
+  box-shadow: none;
+  color: var(--ink);
+}
+html.night #main .guide .quote-section h2,
+html.night body:has(#main, .renter) .choices legend {
+  color: var(--ink);
+}
+html.night body:has(#main, .renter) .privacy-copy {
+  color: var(--body);
+}
+html.night #main .guide .quote-section a:not(.btn),
+html.night body:has(#main, .renter) .privacy-copy a {
+  color: var(--accent);
+}
+html.night #main .guide .quote-section .route-links a:hover {
+  background: #314c3c;
+  color: #fff;
+}
+#main .guide .quote-section .route-links {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Trip time controls retain minute precision in India time. */
+.journey-picker .picker-inner .pick-time {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin: 14px 0 16px;
+  font-variant-numeric: tabular-nums;
+}
+.time-heading,
+.time-period,
+.time-slots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.time-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr 1.55fr;
+  align-items: center;
+  gap: 8px;
+}
+.journey-picker .time-controls select {
+  min-width: 0;
+  width: 100%;
+  height: 48px;
+  padding: 0 5px;
+  border-radius: 10px;
+  border: 1px solid #abbab2;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+.time-period {
+  background: #edf2ef;
+  border-radius: 12px;
+  padding: 3px;
+  gap: 2px;
+}
+.journey-picker .pick-time button {
+  flex: 1;
+  min-width: 0;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  padding: 0 3px;
+}
+.time-slots button {
+  border: 1px solid var(--line);
+}
+.journey-picker .pick-time button:enabled:hover {
+  background: var(--mint);
+}
+html.night .journey-picker .time-period {
+  background: #101214;
+}
+html.night .journey-picker .time-controls select {
+  border-color: #666e6a;
+}
+html body .journey-picker .pick-time button[aria-pressed="true"]:enabled {
+  background: #10743e;
+  color: #fff;
+  border-color: #10743e;
+}
+.journey-picker .pick-time button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.journey-picker .pick-time p[role="alert"] {
+  color: #b92716;
+  margin: 0;
+  font-size: 13px;
+}
+html.night .journey-picker .pick-time p[role="alert"] {
+  color: #ffac9f;
+}
+@media (max-width: 380px) {
+  .journey-picker .picker-inner {
+    padding: 14px;
+  }
+  .time-controls {
+    gap: 5px;
+  }
+  .journey-picker .pick-time button {
+    font-size: 12px;
+  }
+}
+@media (max-height: 700px) {
+  .journey-picker .picker-inner .pick-time {
+    margin: 8px 0;
+    padding-top: 8px;
+    gap: 6px;
+  }
+  .journey-picker .calendar-days button {
+    min-height: 36px;
+  }
+}
+
+#cars .listing .tools {
+  padding: 10px clamp(12px, 1vw, 18px);
+}
+#cars .listing .tools label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+}
+#cars .listing .tools select {
+  margin: 0;
+  min-height: 44px;
+  border-radius: 10px;
+}
+
+/* Use the sidebar or mobile dialog as the single filter surface. */
+#cars .listing aside {
+  padding: 0;
+}
+body:has(#main) .lead.filter-stack {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: clamp(14px, 1.1vw, 22px);
+  gap: 14px;
+}
+.filter-stack h3 {
+  margin: 0;
+  font-size: 19px;
+}
+body:has(#main) .listing .filter-stack label,
+body:has(#main) .filter-stack .refine label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+body:has(#main) .filter-stack :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0 10px;
+  font-size: 15px;
+  font-weight: 450;
+}
+.filter-stack .refine {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.filter-stack .refine summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  list-style: none;
+  cursor: pointer;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.filter-stack .refine summary::-webkit-details-marker {
+  display: none;
+}
+.filter-stack .refine summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-right: 5px;
+}
+.filter-stack .refine[open] summary::after {
+  transform: rotate(225deg);
+}
+.filter-stack .refine label {
+  margin: 12px 0 0;
+}
+.filter-stack .refine label:first-of-type {
+  margin-top: 4px;
+}
+body:has(#main) .filter-stack > button:not(.btn) {
+  min-height: 42px;
+  border-radius: 10px;
+  background: var(--mint);
+  color: var(--accent, var(--green));
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 960px) {
+  .journey-picker input,
+  body:has(#main) .filter-stack :is(input, select) {
+    font-size: 16px;
+  }
+  body:has(#main) dialog .lead.filter-stack {
+    padding: 0;
+  }
+}
+
+/* Change form colors together when switching themes. */
+body:has(#main) .filter-stack :is(select, input, summary, button) {
+  transition-property: border-color, box-shadow, transform;
+}
+
+body .language-choice svg:last-child {
+  width: 14px;
+  height: 14px;
+}
+body .language-choice:has(+ .language-menu:popover-open) {
+  border-color: var(--focus-ring);
+}
+body .language-choice:has(+ .language-menu:popover-open) svg:last-child {
+  transform: rotate(180deg);
+}
+body .language-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 7px;
+  width: min(194px, 100vw - 20px);
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  background: var(--surface, #fff);
+  color: var(--ink, #19231d);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow:
+    0 10px 34px #081c1626,
+    0 2px 6px #081c1610;
+  text-align: left;
+}
+body .language-menu > div {
+  padding: 6px 11px 9px;
+  color: var(--body);
+  font-size: 13px;
+  font-weight: 550;
+}
+body .language-menu button[role] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 550;
+  opacity: 1;
+  outline-offset: -2px;
+}
+body .language-menu button[role]:hover {
+  background: #87948e22;
+}
+body .language-menu button[aria-checked="true"] {
+  background: var(--mint);
+  color: var(--accent, #096739);
+  font-weight: 700;
+}
+body .language-menu button svg {
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+@media (max-width: 520px), (min-width: 961px) and (max-width: 1200px) {
+  header .language-choice svg:last-child {
+    display: none;
+  }
+}
+
+/* Style the browser's select popup without replacing form controls. */
+@supports (appearance: base-select) {
+  body select:not([multiple], [size], [aria-haspopup="dialog"]),
+  body
+    select:not([multiple], [size], [aria-haspopup="dialog"])::picker(select) {
+    appearance: base-select;
+  }
+  body select:not([multiple], [size], [aria-haspopup="dialog"]) {
+    align-items: center;
+    cursor: pointer;
+  }
+  body select::picker-icon {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: none;
+    margin: 0 5px 3px 8px;
+    border: solid currentColor;
+    border-width: 0 1.6px 1.6px 0;
+    transform: rotate(45deg);
+  }
+  body select:open::picker-icon {
+    transform: rotate(225deg);
+    margin-bottom: -3px;
+  }
+  body select::picker(select) {
+    box-sizing: border-box;
+    margin-block: 6px;
+    padding: 6px;
+    min-inline-size: max(anchor-size(width), 118px);
+    max-inline-size: calc(100vw - 16px);
+    max-height: min(330px, 46dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    border: 1px solid var(--line, #dce5df);
+    border-radius: 15px;
+    background: var(--surface, #fff);
+    color: var(--ink, #19231d);
+    box-shadow:
+      0 12px 32px #081c162b,
+      0 2px 6px #081c1610;
+    font:
+      500 15px/1.4 "Inter Variable",
+      sans-serif;
+    text-align: left;
+    letter-spacing: normal;
+  }
+  body select option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 9px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    background: transparent;
+    color: var(--ink, #19231d);
+  }
+  body select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    font-weight: 700;
+  }
+  body select option:hover {
+    background: #87948e24;
+  }
+  body select option:checked {
+    background: var(--mint, #eaf6ee);
+    color: var(--accent, #096739);
+    font-weight: 650;
+  }
+  body select option:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+  body select option:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .time-controls select::picker(select) {
+    min-inline-size: max(anchor-size(width), 85px);
+  }
+}
+@supports (appearance: base-select) {
+  body select:not([multiple], [size], [aria-haspopup="dialog"]) {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    min-width: 0;
+  }
+  body select::picker-icon {
+    display: block;
+  }
+}
+
+/* Keep calendar selection and focus inside each date's touch target. */
+body:has(#main, .renter) dialog.journey-picker .calendar-days {
+  gap: 4px 0;
+  padding: 0 1px;
+}
+body:has(#main, .renter) dialog.journey-picker .calendar-days span {
+  color: var(--body);
+  font-weight: 550;
+}
+body:has(#main, .renter) dialog.journey-picker .calendar-days button {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font-weight: 550;
+  text-decoration: none;
+  opacity: 1;
+}
+body:has(#main, .renter) dialog.journey-picker .calendar-days button:disabled {
+  color: var(--body);
+  opacity: 0.48;
+}
+body:has(#main, .renter) dialog.journey-picker .calendar-days button.in-range {
+  background: var(--mint);
+  color: var(--accent, #095932);
+}
+body:has(#main, .renter)
+  dialog.journey-picker
+  .calendar-days
+  button[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 10%;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+body:has(#main, .renter)
+  dialog.journey-picker
+  .calendar-days
+  button:enabled:hover {
+  background: var(--mint);
+  color: var(--accent, #095932);
+  border-radius: 12px;
+}
+body:has(#main, .renter)
+  dialog.journey-picker
+  .calendar-days
+  button:is([aria-pressed="true"], [data-endpoint]):enabled {
+  background: #087447;
+  color: white;
+  border-radius: 12px;
+  font-weight: 700;
+}
+body:has(#main, .renter)
+  dialog.journey-picker
+  .calendar-days
+  button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -4px;
+}
+body:has(#main, .renter)
+  dialog.journey-picker
+  .calendar-days
+  button[aria-pressed="true"]:focus-visible {
+  outline-color: white;
+}
+body:has(#main, .renter)
+  :is(.panel, dialog.journey-picker)
+  button:is(.close, [aria-label="Close picker"]) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: #edf2ef;
+  color: #1b3528;
+  border: 0;
+  box-shadow: none;
+  transition: background-color 0.16s;
+}
+html.night
+  body:has(#main, .renter)
+  :is(.panel, dialog.journey-picker)
+  button:is(.close, [aria-label="Close picker"]) {
+  background: #32363a;
+  color: #fafafa;
+}
+body:has(#main, .renter)
+  :is(.panel, dialog.journey-picker)
+  button:is(.close, [aria-label="Close picker"])
+  svg {
+  width: 19px;
+  height: 19px;
+  color: inherit;
+}
+html
+  body:has(#main, .renter)
+  :is(.panel, dialog.journey-picker)
+  button:is(.close, [aria-label="Close picker"]):hover {
+  background: #087447;
+  color: white;
+  opacity: 1;
+}
+.panel .journey-picker button[aria-pressed="true"]:not(:focus-visible) {
+  outline: none;
+}
+.journey-picker .pick-time button:focus-visible {
+  outline-offset: -4px;
+}
+
+body .chat-draft .close {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--mint);
+  color: var(--accent, #096739);
+  border-radius: 50%;
+}
+body .chat-draft textarea {
+  color: inherit;
+  line-height: 1.5;
+}
+body .chat-draft .chat-options a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 42px;
+  color: var(--accent, #096739);
+}
+.chat-options a[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.quote-ranges {
+  min-width: 0;
+}
+.quote-ranges details + details {
+  margin-top: 14px;
+}
+.range-values,
+.range-ends {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--body);
+}
+.range-values {
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.range-values output {
+  border-radius: 7px;
+  padding: 4px 8px;
+  background: #087447;
+  color: white;
+  font-weight: 650;
+  font-size: 13px;
+}
+.range-values output:only-child {
+  margin-left: auto;
+}
+.range-track {
+  position: relative;
+  height: 42px;
+  margin-inline: 10px;
+}
+.range-track::before,
+.range-track i {
+  content: "";
+  height: 4px;
+  border-radius: 5px;
+  position: absolute;
+  inset: calc(50% - 2px) 0 auto;
+  background: var(--line);
+}
+.range-track i {
+  background: var(--accent, #087447);
+}
+body:has(#main) .filter-stack .range-track input[type="range"] {
+  position: absolute;
+  inset: 0 -10px;
+  width: calc(100% + 20px);
+  appearance: none;
+  pointer-events: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  min-height: 0;
+  height: 42px;
+  margin: 0;
+  cursor: pointer;
+}
+.range-track input:only-of-type {
+  pointer-events: auto !important;
+}
+.range-track input::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: auto;
+  cursor: grab;
+  width: 20px;
+  height: 20px;
+  border: 4px solid #087447;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #ffffff55;
+}
+.range-track input::-moz-range-thumb {
+  pointer-events: auto;
+  cursor: grab;
+  width: 12px;
+  height: 12px;
+  border: 4px solid #087447;
+  background: white;
+  border-radius: 50%;
+}
+.range-track input:focus-visible {
+  z-index: 2;
+}
+.range-track input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+body:has(#main) .quote-ranges p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 14px 0 4px;
+  color: var(--body);
+}
+.quote-ranges a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--accent, #087447);
+  font-size: 14px;
+  font-weight: 650;
+}
+html.night
+  body:has(#main)
+  .filter-stack
+  .quote-ranges
+  .range-track
+  input[type="range"],
+html body:has(#main) .panel .lead .quote-ranges p {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  color: var(--body);
+}
+html.night body:has(#main) .filter-stack .quote-ranges a {
+  color: var(--accent);
+}
+#cars .fleet-discovery {
+  margin: 20px 0;
+  --surface-chip: var(--surface, #fff);
+}
+#cars .discovery-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  position: static;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+#cars .discovery-bar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  min-width: 0;
+}
+#cars .model-search {
+  position: relative;
+}
+#cars .model-search svg {
+  position: absolute;
+  right: 16px;
+  pointer-events: none;
+  color: var(--body);
+}
+#cars .discovery-bar :is(input, select),
+#cars .mileage-choice,
+#cars .fleet-shortcuts button {
+  border-radius: 28px;
+  background: var(--surface-chip);
+  color: inherit;
+  border: 1px solid var(--line);
+  min-height: 46px;
+  font-size: 14px;
+  font-weight: 550;
+}
+#cars .discovery-bar input {
+  width: 100%;
+  padding: 0 46px 0 18px;
+  min-width: 0;
+  font-size: 16px;
+}
+#cars .discovery-bar select {
+  padding: 0 16px;
+  margin: 0;
+  width: auto;
+  min-width: 175px;
+}
+#cars .mileage-choice {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  gap: 3px;
+}
+#cars .mileage-choice small {
+  letter-spacing: normal;
+  margin: 0 5px 0 10px;
+  font-size: 12px;
+}
+#cars .mileage-choice button {
+  border-radius: 25px;
+  min-height: 38px;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 0 12px;
+}
+#cars .fleet-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 14px 0 6px;
+}
+#cars .fleet-shortcuts button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 15px;
+}
+#cars .fleet-shortcuts svg {
+  width: 17px;
+  height: 17px;
+  color: var(--accent, #10743e);
+}
+#cars .fleet-discovery button:hover {
+  background: var(--mint);
+  opacity: 1;
+}
+#cars .fleet-discovery button[aria-pressed="true"] {
+  background: #10743e;
+  color: white;
+  border-color: #10743e;
+}
+#cars .fleet-discovery button[aria-pressed="true"] svg {
+  color: white;
+}
+#cars .extra-requests summary {
+  width: fit-content;
+  padding: 9px 0;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+#cars .extra-requests summary:after {
+  content: none;
+}
+#cars .request-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--mint);
+  border-radius: 12px;
+  font-size: 14px;
+}
+#cars .request-summary a {
+  color: var(--accent, #10663a);
+  font-weight: 650;
+}
+@media (max-width: 1080px) {
+  #cars .discovery-bar {
+    grid-template-columns: 1fr auto;
+  }
+  #cars .model-search {
+    grid-column: 1/-1;
+  }
+  #cars .mileage-choice {
+    justify-self: start;
+  }
+}
+@media (max-width: 700px) {
+  #cars .discovery-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #cars .mileage-choice {
+    width: 100%;
+    justify-content: space-around;
+  }
+  #cars .mileage-choice button {
+    padding: 0 6px;
+    font-size: 13px;
+  }
+  #cars .discovery-bar select {
+    flex: 1;
+    min-width: 0;
+  }
+  #cars .fleet-shortcuts {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 12px 4px 7px;
+    scrollbar-width: thin;
+  }
+  #cars .fleet-shortcuts button {
+    flex: none;
+  }
+}
+#cars .discovery-bar .mileage-choice button:not([aria-pressed="true"]) {
+  color: var(--ink, #19231d);
+}
+#cars .discovery-bar .mileage-choice small {margin-inline: 6px;}
+#cars .fleet-discovery .extra-requests {margin: 0; padding: 0;}
+@media(max-width:380px) {
+  #cars .model-search input::placeholder {font-size:14px}
+  #cars .model-search input {padding-inline:12px 36px}
+  #cars .discovery-bar .mileage-choice button {font-size:12px;padding-inline:4px}
+}
+
+.car-status {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 9px;
+  border-radius:99px;
+  font-weight:600; line-height:1.4;
+  font-size:12px;
+  letter-spacing:normal;
+  text-transform:none;
+  background:#edf0f3;
+  color:#404751;
+  vertical-align:middle;
+}
+.car-status::before {content:""; width:7px; height:7px; border-radius:50%; background:currentColor}
+.car-status[data-state="Available"] {background:#def8eb;color:#006340}
+.car-status[data-state="In use"] {background:#fff1ce;color:#804600}
+.car-status[data-state="Unavailable"] {background:#ffe5e6;color:#972739}
+html.night .car-status[data-state="Available"] {background:#113d30;color:#71efbc}
+html.night .car-status[data-state="In use"] {background:#44341d;color:#ffcf78}
+html.night .car-status[data-state="Unavailable"] {background:#48242c;color:#ffacb6}
+.cards article small:has(.car-status) {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.cards .between button.btn:disabled,.searchbox button.btn:disabled {opacity:.6;cursor:not-allowed;transform:none}
+.fleet-row {flex-wrap:wrap}
+.fleet-row .car-status {margin-left:auto}
+.fleet-row select {width:auto;min-width:145px}
+.admin-fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.admin-fleet-grid:empty::before { content: "No cars match these filters."; }
+.admin-fleet-car { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; padding: 16px; }
+.admin-fleet-car > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; }
+.admin-fleet-car :is(h3, p) { margin: 0; }
+.admin-fleet-car code { overflow-wrap: anywhere; }
+.booking-request-preview { display: flex; gap: 12px; align-items: flex-start; min-width: 260px; }
+.booking-request-preview > img { width: 96px; height: 70px; object-fit: cover; border-radius: 8px; }
+.booking-request-preview .booking-progress { display: flex; flex-wrap: wrap; margin: 8px 0; }
+.booking-request-preview .booking-progress li { padding: 5px 8px; white-space: nowrap; }
+
+/* Keep the viewport fixed until the last modal closes. */
+html:has(dialog:modal) {
+  overflow-y: hidden;
+  scrollbar-gutter: stable;
+  overscroll-behavior-y: none;
+}
+dialog:modal {
+  overscroll-behavior-y: contain;
+}
+
+.password-strength {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:6px;
+  font-size:13px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.password-strength small {font-size:inherit;letter-spacing:normal;color:inherit}
+.password-strength [role="meter"] {grid-column:1/-1;display:flex;gap:5px}
+.password-strength i {flex:1;height:6px;border-radius:8px;background:color-mix(in srgb,currentColor 16%,transparent)}
+.password-strength i[data-filled="true"] {background:var(--strength)}
+.password-strength[data-score="1"] {--strength:#df4545}
+.password-strength[data-score="2"] {--strength:#de9324}
+.password-strength[data-score="3"] {--strength:#2e9d8e}
+.password-strength[data-score="4"] {--strength:#08ae60}
+
+.auth-form .password-box input::-ms-reveal {display:none}
+.auth-form .password-box input {padding-inline-end:48px}
+.panel .auth-form .password-box button.password-reveal {
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  min-height:0;
+  padding:0;
+  right:3px;
+  border:0;
+  border-radius:50%;
+  color:inherit;
+  background:transparent;
+  box-shadow:none;
+  transform:translateY(-50%);
+}
+.password-reveal svg {display:block; width:19px; height:19px; pointer-events:none}
+.panel .auth-form .password-box button.password-reveal:hover {background:color-mix(in srgb,currentColor 8%,transparent)}
+
+.prefix .india-code {
+  display:grid;
+  place-items:center;
+  align-self:stretch;
+  flex:0 0 58px;
+  border-radius:10px;
+  background:color-mix(in srgb,currentColor 7%,transparent);
+  font-weight:600;
+  font-size:16px;
+}
+.prefix input[type="tel"] {min-width:0;flex:1}
+
+
+
+.review-panel,.review-actions,.review-panel form {display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.review-panel {grid-column:1/-1;width:100%;border-top:1px solid var(--line);padding:18px 0;margin-top:12px;overflow-wrap:anywhere}
+.review-panel>.review-heading {display:flex;align-items:center;gap:10px;position:static;background:none;color:inherit;border:none;box-shadow:none;height:auto;padding:0}
+.review-panel p {margin:0;font-size:15px;line-height:1.5}
+.review-panel label:not(.check){display:grid;gap:6px;font-weight:600}
+.review-panel small,.review-actions small {font-size:13px;line-height:1.5;letter-spacing:normal;text-transform:none;color:inherit;font-weight:400}
+.review-panel input[type=file]{width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:10px;font-size:14px;height:auto}
+.review-panel input::file-selector-button{background:#006947;color:white;border:0;border-radius:8px;padding:9px 12px;margin-right:10px;cursor:pointer}
+.review-panel details img {width:100%;height:auto;max-height:320px;object-fit:contain}
+.review-actions button:not(.btn),.review-panel button:not(.btn){border:1px solid currentColor;border-radius:24px;min-height:44px;font-weight:600;color:inherit}
+.review-panel .check{display:flex;align-items:flex-start;gap:10px}
+.review-panel .check input{flex:0 0 18px;min-height:18px;height:18px;width:18px}
+.review-panel [role=alert]{color:#c13c24}
+html.night .review-panel [role=alert]{color:#ffb2ad}
+
+.review-panel .document-photo {min-width:0;margin:0;padding:0;border:none}
+.review-panel .document-photo legend {
+  padding: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #12372d;
+}
+html.night .review-panel .document-photo legend {
+  color: #f7fcfa;
+}
+.review-panel .document-photo small {display:block;margin:4px 0 10px}
+.document-photo input[hidden] {display:none!important}
+.photo-options {display:grid;grid-template-columns:1.15fr 1fr;gap:8px}
+.review-panel .photo-options button:not(.btn) {display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;padding:6px;border:1px solid var(--line);border-radius:12px}
+.review-panel .photo-options button:first-child:not(.btn) {background:#006947;color:white;border-color:transparent}
+.document-preview {position:relative;margin-bottom:10px}
+.review-panel .document-preview img {display:block;width:100%;height:160px;object-fit:contain;background:#80808018;border-radius:12px}
+.review-panel .document-preview button:not(.btn){position:absolute;top:5px;right:5px;display:grid;place-items:center;width:40px;min-height:40px;background:#142b25;color:white;border:none}
+.review-panel button:disabled {opacity:.6;cursor:not-allowed}
+@media (max-width:360px){.photo-options{grid-template-columns:1fr}}
+
+@media (max-width:960px) {
+  .searchbox .fields > label:first-child {grid-column:1/-1}
+  .searchbox .fields > label:nth-child(3) {grid-column:auto}
+}
+.panel .searchbox .fields > label:first-child,
+.panel .searchbox .fields > .btn {grid-column:1/-1}
+@media (max-width:700px) {
+  .searchbox .fields > label:nth-child(3) {grid-column:1/-1}
+  .searchbox .fields > label:nth-child(2) {grid-column:1/-1}
+}
+
+header nav button.support-link {
+  min-width: 40px;
+  min-height: 44px;
+  justify-content: center;
+}
+#branches { scroll-margin-top: 96px; }
+dialog:has(#support-menu) {
+  width: min(448px, calc(100vw - 28px));
+  border-radius: 24px;
+}
+.panel:has(> #support-menu) {
+  padding: clamp(18px, 5vw, 30px);
+}
+.panel:has(> #support-menu) > .close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+#support-menu .support-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: .1em;
+  font-weight: 750;
+  text-transform: uppercase;
+  color: var(--accent, #00734b);
+}
+#support-menu h2 {
+  margin: 14px 0 18px;
+  font-size: clamp(24px, 6vw, 30px);
+  letter-spacing: -.04em;
+}
+#support-menu > :is(a, button) {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 15px 0;
+  background: transparent;
+  color: var(--ink);
+  border: none;
+  border-top: 1px solid var(--line, #dde5df);
+  border-radius: 0;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 650;
+  text-decoration: none;
+}
+#support-menu > a:last-child { padding-bottom: 2px; }
+html body #support-menu small {
+  display: block;
+  margin-top: 3px;
+  color: var(--body, #50605a);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+#support-menu svg { width: 18px; height: 18px; }
+#support-menu > :is(a, button) > svg:first-child {
+  width: 42px;
+  height: 42px;
+  padding: 11px;
+  background: var(--mint);
+  color: var(--accent, #00683e);
+  border-radius: 50%;
+}
+#support-menu > :is(a, button) svg:last-child { opacity: .65; transition: transform .18s; }
+#support-menu > :is(a, button):is(:hover, :focus-visible) {
+  color: var(--accent, #00683e);
+}
+#support-menu > :is(a, button):hover svg:last-child {
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+body .chat-draft .chat-options a {
+  flex: 1 1 175px;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 14px;
+  background: var(--mint);
+  font-weight: 650;
+}
+body .chat-draft .chat-options a:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+body .chat-draft .chat-options svg {
+  width: 18px;
+  height: 18px;
+}
+
+body dialog button.popup-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: fit-content;
+  min-height: 40px;
+  padding: 0 15px 0 12px;
+  border-radius: 24px;
+  border: 0;
+  margin: 0 0 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  background: var(--mint, #eaf5ef);
+  color: var(--accent, #00683e);
+  cursor: pointer;
+}
+body dialog button.popup-back svg { width: 17px; height: 17px; }
+body dialog button.popup-back:hover {
+  color: white;
+  background: #006c49;
+}
+body dialog .panel:has(.split) { position: relative; }
+html body dialog .panel:has(.split) > button.popup-back {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: 24px;
+  margin: 0;
+  color: white;
+  background: #003729e6;
+  border: 1px solid #ffffff70;
+}
+html body dialog .panel:has(.split) > button.popup-back:hover {
+  background: #006344;
+}
+html body dialog .panel:has(.split) > button.popup-back:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+html body dialog .panel:has(> .popup-back) .split > .drive-photo {
+  padding-top: 68px;
+}
+html body dialog .panel:has(> .popup-back) .split > .compact {
+  padding-top: 64px;
+}
+@media (max-width: 700px) {
+  html body dialog .panel:has(> .popup-back) .split > .compact { padding-top: 20px; }
+  html body dialog .panel:has(.split) > button.popup-back { left: 18px; }
+}
+body dialog .picker-inner .between > .popup-back { margin: 0; }
+body dialog .picker-inner > h2 { margin: 12px 0; }
+
+body dialog.document-camera {
+  width: min(640px, 94vw);
+  padding: clamp(16px, 3vw, 26px);
+  border-radius: 20px;
+}
+body dialog.document-camera video {
+  display: block;
+  background: #07110f;
+  width: 100%;
+  max-height: 50dvh;
+  object-fit: contain;
+  border-radius: 12px;
+  margin: 14px 0;
+}
+body dialog.document-camera .btn { width: 100%; }
+body dialog.document-camera p { font-size: 14px; margin: 8px 0; }
+
+/* Homepage trip search */
+body #main .wrap.floating {
+  --booking-tint: #f5f8f7;
+  --booking-muted: #53665d;
+  --booking-line: #dfe8e4;
+  --booking-accent: #006c45;
+  background: var(--surface, white);
+  border: 1px solid var(--booking-line);
+  border-radius: 24px;
+  padding: 0 clamp(16px, 1.6vw, 30px) 18px;
+  box-shadow: 0 12px 36px #002c2010;
+}
+html.night body #main .wrap.floating {
+  --booking-tint: #24292a;
+  --booking-muted: #bac8c4;
+  --booking-line: #353d3c;
+  --booking-accent: #67e5ad;
+  background: #191d1e;
+}
+html body #main .wrap.floating .pickup-options {
+  width: 100%;
+  padding: 12px 0 0;
+  gap: 8px;
+  background: transparent;
+}
+html body #main .wrap.floating .pickup-options button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: clamp(50px, 3.2vw, 62px);
+  padding: 8px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--ink, #13251e);
+  transition: background-color .18s, color .18s;
+}
+html body #main .wrap.floating .pickup-options button:hover {
+  background: var(--booking-tint);
+  color: var(--booking-accent);
+}
+html body #main .wrap.floating .pickup-options button.chosen {
+  background: #007548;
+  color: white;
+}
+html body #main .wrap.floating .pickup-options button svg { color: inherit; }
+html body #main .wrap.floating .searchbox {
+  background: none;
+  box-shadow: none;
+  padding: 20px 0;
+  border-radius: 0;
+}
+html body #main .wrap.floating .fields {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1.1fr minmax(150px,.64fr);
+  gap: 12px;
+  align-items: stretch;
+}
+html body #main .wrap.floating .fields label {
+  min-width: 0;
+  min-height: 72px;
+  padding: 10px 14px;
+  background: var(--booking-tint);
+  border: 1px solid var(--booking-line);
+  border-radius: 14px;
+  transition: border-color .18s;
+}
+html body #main .wrap.floating .fields label:before { display: none; }
+html body #main .wrap.floating .fields label:is(:hover,:focus-within) { border-color: var(--booking-accent); }
+html body #main .wrap.floating .fields label span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--booking-muted);
+}
+html body #main .wrap.floating .fields label strong {
+  font-size: clamp(14px,1.05vw,18px);
+  font-weight: 650;
+  color: var(--ink, #13251e);
+  margin-top: 3px;
+}
+html body #main .wrap.floating .fields label svg { color: var(--booking-accent); }
+html body #main .wrap.floating .fields .btn {
+  margin: 0;
+  border-radius: 14px;
+  background: #007548;
+  font-size: 16px;
+  gap: 10px;
+}
+html body #main .wrap.floating .fields .btn:hover { background: #005f3b; }
+html body #main .wrap.floating .trust {
+  position: static;
+  margin: 0;
+  padding: 0;
+  gap: 10px clamp(14px, 2vw, 48px);
+  color: var(--booking-muted);
+  flex-wrap: wrap;
+}
+html body #main .wrap.floating .trust div { color: inherit; font-size: 13px; }
+html body #main .wrap.floating .trust svg { color: var(--booking-accent); }
+@media (max-width: 960px) {
+  html body #main .wrap.floating .trust {display:grid;grid-template-columns:1fr 1fr;}
+  html body #main .wrap.floating .fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html body #main .wrap.floating .fields .btn { grid-column: 1/-1; }
+  html body #main .wrap.floating .pickup-options { justify-content: center; }
+}
+@media (max-width: 640px) {
+  body #main .wrap.floating { padding: 0 12px 14px; border-radius: 18px; }
+  html body #main .wrap.floating .pickup-options { gap: 4px; padding-top: 10px; }
+  html body #main .wrap.floating .pickup-options button {
+    flex: 1;
+    min-height: 60px;
+    border-radius: 18px;
+    padding: 4px 2px;
+    font-size: 12px;
+    flex-direction: column;
+  }
+  html body #main .wrap.floating .searchbox { padding: 14px 0; }
+  html body #main .wrap.floating .fields { gap: 8px; }
+  html body #main .wrap.floating .fields label { min-height: 62px; padding: 9px; }
+  html body #main .wrap.floating .fields label span { font-size: 12px; }
+  html body #main .wrap.floating .fields label strong { font-size: 13px; }
+  html body #main .wrap.floating .trust { gap: 8px; }
+  html body #main .wrap.floating .trust div { font-size: 11px; }
+}
+
+/* Let the photos take the remaining first-screen space. */
+html body:has(#main) #main .rental-start {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100svh - clamp(68px, 4.3vw, 104px) - 14px);
+  padding-top: clamp(10px, 2svh, 30px);
+}
+#main .rental-start > :is(.intro, .floating, .search-links) { flex: none; }
+#main .rental-start .intro h1 { font-size: clamp(32px, 5svh, 60px); }
+#main .rental-start .intro p { margin-top: 6px; }
+@media (max-height: 800px) {
+
+  html body #main .wrap.floating .searchbox { padding: 10px 0; }
+  html body #main .wrap.floating .fields label { min-height: 60px; padding-block: 6px; }
+  html body #main .wrap.floating .pickup-options button { min-height: 44px; }
+  body #main .wrap.floating { padding-bottom: 10px; }
+}
+@media (max-width: 960px) {
+  html body:has(#main) #main .rental-start { max-height: calc(100svh - 155px); padding-top: 10px; }
+  html body #main .wrap.floating .searchbox { padding: 10px 0; }
+  html body #main .wrap.floating .pickup-options button { min-height: 50px; }
+  #main .rental-start .intro h1 { font-size: clamp(20px, 4.8vw, 34px); }
+  html body #main .wrap.floating .fields label:nth-child(n+2) {
+    grid-column: auto;
+    display: block;
+    padding: 8px;
+  }
+  html body #main .wrap.floating .fields label:nth-child(n+2) > svg { display: none; }
+}
+@media (max-width: 359px) {
+  html body #main .wrap.floating .fields label:nth-child(n+2) { grid-column: 1/-1; }
+}
+
+@media (max-height: 649px), (max-width: 960px) and (max-height: 799px), (max-width: 359px) {
+  html body:has(#main) #main .rental-start { max-height: none; }
+}
+
+/* Keep the route artwork behind the public site and customer dashboard. */
+html body:has(#main, .renter) {
+  isolation: isolate;
+}
+html body:has(#main, .renter)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--route-art, url("/pickup-routes.svg")) center top / 100% auto no-repeat,
+    radial-gradient(ellipse at 0 30%, #0099633d, transparent 38%),
+    radial-gradient(ellipse at 100% 45%, #1675ae32, transparent 38%);
+  opacity: .78;
+}
+html:not(.night) body:has(#main, .renter) {
+  --route-art: url("/pickup-routes.svg#day");
+}
+html:not(.night) body:has(#main, .renter) :is(main, .rental-start, .types, .tint, .renter, .desk, section.wrap) {
+  background: transparent;
+}
+html:not(.night) body:has(#main, .renter)::before {
+  background-image: var(--route-art),
+    radial-gradient(ellipse at 0 30%, #68d7a924, transparent 38%),
+    radial-gradient(ellipse at 100% 45%, #98dbce23, transparent 38%);
+}
+@media (max-width: 960px) {
+  html body:has(#main, .renter)::before {
+    background-size: 100% auto, auto, auto;
+    background-position: center 32px, center, center;
+    opacity: .48;
+  }
+}
+
+/* Keep text-heavy pages quieter than the destination hero. */
+html body:has(#main, .renter):not(:has(.rental-start))::before {
+  opacity: .27;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.night) body:has(#main, .renter) { --route-art: url("/pickup-routes-static.svg#day"); }
+  html.night body { --route-art: url("/pickup-routes-static.svg"); }
+}
+
+@media (min-width: 961px) {
+  html:not(.night) body:has(#main .rental-start)::before { opacity: .98; }
+}
+
+@media (max-width: 640px) {
+  html:not(.night) body:has(#main .rental-start)::before { opacity: .32; }
+}
+
+/* Manufacturer links below the vehicle categories */
+#main .types .fleet-makes {
+  overflow: clip;
+  margin-top: clamp(26px, 3vw, 56px);
+}
+#main .make-group {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: center;
+  padding-block: 5px;
+}
+#main .make-group[aria-hidden="true"] { display: none; }
+@keyframes roll-makes {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #main .fleet-makes:not(:has(:focus-visible)) .make-track {
+    display: flex;
+    width: max(200%, 1760px);
+    animation: roll-makes 32s linear infinite;
+  }
+  #main .fleet-makes:not(:has(:focus-visible)) .make-group {
+    display: grid;
+    flex: 0 0 50%;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0;
+  }
+}
+#main .fleet-makes a {
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+  border-radius: 10px;
+}
+#main .fleet-makes img {
+  width: min(100%, 86px);
+  height: 54px;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.2);
+  opacity: .87;
+  transition: transform .22s, opacity .22s;
+}
+html.night #main .fleet-makes img {
+  filter: grayscale(1) invert(1) brightness(1.35);
+}
+#main .fleet-makes a:is(:hover,:focus-visible) img {
+  opacity: 1;
+  transform: scale(1.07);
+}
+@media (max-width: 800px) {
+  #main .make-group {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 16px;
+  }
+  #main .fleet-makes a { min-height: 48px; }
+  #main .fleet-makes img { width: min(100%, 66px); height: 40px; }
+}
+#main .fleet-makes img:is([alt="Tata"], [alt="Mahindra"]) {
+  width: min(100%, 106px);
+  height: 62px;
+}
+@media (max-width: 800px) {
+  #main .fleet-makes img:is([alt="Tata"], [alt="Mahindra"]) {
+    width: 100%;
+    height: 46px;
+  }
+}
+
+footer .footer-social {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+footer .footer-social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  background: #ffffff14;
+  color: #d8e5df;
+  transition: background-color .2s, color .2s;
+}
+footer .footer-social a:is(:hover,:focus-visible) {
+  background: #007548;
+  color: white;
+}
+footer .footer-social svg { width: 22px; height: 22px; }
+
+/* Rental FAQ */
+html body #main .wrap.questions {
+  --faq-bg: #fff;
+  --faq-text: #12271f;
+  --faq-copy: #41564e;
+  --faq-line: #dfe9e4;
+  --faq-tint: #e8f6ee;
+  --faq-green: #006b45;
+  display: grid;
+  max-width: 1240px;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.6fr);
+  gap: clamp(22px, 3vw, 52px);
+  align-items: start;
+}
+html.night body #main .wrap.questions {
+  --faq-bg: #191e20;
+  --faq-text: #f7faf9;
+  --faq-copy: #c5d5ce;
+  --faq-line: #343e3a;
+  --faq-tint: #203d33;
+  --faq-green: #80efbd;
+}
+html body #main .questions > div {
+  border-radius: 22px;
+  box-shadow: 0 12px 38px #051b1310;
+}
+html body #main .questions > div:first-child {
+  background: radial-gradient(ellipse at top right, #087856, transparent 75%), #003a30;
+  padding: clamp(24px, 2.6vw, 40px);
+  text-align: left;
+}
+html body #main .questions > div:first-child small {
+  color: #9bf5ca;
+  letter-spacing: .13em;
+  font-size: 12px;
+}
+html body #main .questions > div:first-child h2 {
+  color: #fff;
+  font-size: clamp(30px, 2.7vw, 42px);
+  line-height: 1.1;
+  margin: 16px 0 28px;
+  text-wrap: balance;
+}
+html body #main .questions > div:first-child a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 28px;
+  font-size: 15px;
+  font-weight: 650;
+  background: white;
+  color: #004431;
+}
+html body #main .questions > div:first-child a:hover { background: #c7f9df; }
+html body #main .questions > div:last-child {
+  padding: 4px clamp(18px, 2vw, 32px);
+  background: var(--faq-bg);
+  border: 1px solid var(--faq-line);
+}
+html body #main .questions details {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--faq-line);
+}
+html body #main .questions details:last-child { border: none; }
+html body #main .questions details summary {
+  align-items: center;
+  padding: 16px 0;
+  color: var(--faq-text);
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.4;
+}
+html body #main .questions details summary::after {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 21px;
+  background: var(--faq-tint);
+  color: var(--faq-green);
+}
+html body #main .questions details:is([open],:hover) summary { color: var(--faq-green); }
+html body #main .questions details[open] summary::after {
+  background: #00754b;
+  color: white;
+}
+html body #main .questions details p {
+  margin: 0;
+  padding: 0 12px 20px 0;
+  color: var(--faq-copy);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 68ch;
+}
+@media (max-width: 850px) {
+  html body #main .wrap.questions {grid-template-columns: minmax(0,1fr); gap: 16px;}
+  html body #main .questions > div:first-child {position: static;}
+  html body #main .questions > div:first-child h2 {margin: 10px 0 18px;}
+}
+
+/* Define the FAQ against the light route canvas. */
+html:not(.night) body #main .wrap.questions {
+  --faq-text: #0b1712;
+  --faq-copy: #24372f;
+  --faq-line: #c6d8cf;
+  --faq-green: #005a3b;
+}
+html:not(.night) body #main .questions > div:last-child {
+  background: #fff;
+  border-color: #a9c5b8;
+  box-shadow: 0 8px 30px #053c2717;
+}
+html:not(.night) body #main .questions details summary {
+  font-weight: 700;
+  font-size: clamp(17px, 1.16vw, 20px);
+}
+html:not(.night) body #main .questions details summary::after {
+  background: #006b45;
+  color: #fff;
+}
+html:not(.night) body #main .questions details[open] summary::after {
+  background: #003e2b;
+}
+html:not(.night) body #main .questions details p {
+  font-size: clamp(16px, 1vw, 18px);
+}
+html:not(.night) body #main .questions > div:first-child h2 {
+  font-size: clamp(30px, 2.4vw, 36px);
+  color: #fff;
+}
+
+/* Keep the route visible around the light fleet controls. */
+html:not(.night) body:has(#main #cars .listing)::before {
+  opacity: .78;
+}
+html:not(.night) #main #cars .fleet-discovery,
+html:not(.night) #main #cars .listing aside,
+html:not(.night) #main #cars .listing .tools {
+  background: #fff;
+  border: 1px solid #bdcec6;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgb(15 63 45 / 8%);
+}
+html:not(.night) #main #cars .fleet-discovery {
+  padding: clamp(12px, 1vw, 20px);
+}
+html:not(.night) #main #cars .model-search input::placeholder {
+  color: #50645b;
+  opacity: 1;
+}
+html:not(.night) #main #cars .listing article {
+  border-color: #c3d3cb;
+}
+html:not(.night) #main #cars .listing article .between .btn:disabled {
+  opacity: 1;
+  color: #425a50;
+  background: #e4ede8;
+  cursor: not-allowed;
+}
+
+/* Rental trip, confirmation and document review */
+html body dialog:has(.pair.booking, .trip-recap, .document-step) {
+  --trip-ink: #102c25;
+  --trip-muted: #465e56;
+  --trip-accent: #006644;
+  --trip-soft: #eff7f3;
+  --trip-line: #d4e3dc;
+  --trip-paper: #fff;
+  border-radius: 22px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--trip-line) transparent;
+  box-shadow: 0 24px 80px #001a1640;
+}
+html.night body dialog:has(.pair.booking, .trip-recap, .document-step) {
+  --trip-ink: #f4faf7;
+  --trip-muted: #c1d1cb;
+  --trip-accent: #64edbb;
+  --trip-soft: #24312e;
+  --trip-line: #40534d;
+  --trip-paper: #1c1e20;
+}
+html body dialog .panel:has(.booking, .trip-recap, .document-step) {
+  color: var(--trip-ink);
+  background: var(--trip-paper);
+}
+html body dialog .panel :is(.booking,.document-step,.split:has(.trip-recap) form) :is(a:not(.btn),.duration,.rental-info summary::after) {
+  color: var(--trip-accent);
+}
+html body dialog .booking .stickyPanel > p {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0 0 14px;
+  color: var(--trip-muted);
+}
+html body dialog .booking .stickyPanel .searchbox {
+  background: var(--trip-soft);
+  border: 1px solid var(--trip-line);
+  padding: 14px;
+  border-radius: 18px;
+  box-shadow: none;
+}
+html body dialog .booking .stickyPanel .fields { gap: 10px; }
+html body dialog .booking .fields label {
+  border: 1px solid var(--trip-line);
+  border-radius: 12px;
+}
+html body dialog .booking .fields label + label::before { display:none; }
+html body dialog .booking .spec { font-size: 16px; color: var(--trip-muted); }
+html body dialog .booking .rental-info summary { font-size: 16px; }
+html body dialog .panel .split:has(.trip-recap) {
+  margin: 0 12px 12px;
+  width: auto;
+}
+html body dialog .panel .trip-recap {
+  background: linear-gradient(145deg,#006847,#07372f);
+  border-radius: 16px;
+  gap: 14px;
+  padding: clamp(18px,3vw,30px);
+}
+html body dialog .panel .trip-recap :is(h2,p,strong,button) { color: white; margin: 0; }
+html body dialog .panel .trip-recap img { margin: 6px 0; border-radius: 14px; }
+html body dialog .trip-recap + form.compact { gap: 12px; padding: clamp(16px,3vw,30px); }
+html body dialog .trip-recap + form.compact > p { margin: 0; color: var(--trip-muted); }
+html body dialog .trip-recap + form.compact > b + p {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--trip-line);
+  overflow-wrap: anywhere;
+}
+html body dialog .panel .document-step { gap: 14px; }
+html body dialog .document-step h2 { margin: 0; }
+html body dialog .document-step .review-panel { margin: 0; gap: 10px; }
+html body dialog .document-step .review-heading {
+  color: var(--trip-accent);
+  font-size: 18px;
+}
+html body dialog .document-step .review-panel form > p,
+html body dialog .document-step .review-panel small,
+html body dialog .trip-recap + form .review-actions small {
+  color: var(--trip-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+html body dialog .document-step .document-photo {
+  position: relative;
+  padding: 14px 16px;
+  background: var(--trip-soft);
+  border-radius: 14px;
+}
+html body dialog .document-step .document-photo legend {
+  float: left;
+  width: 100%;
+  color: var(--trip-ink);
+  font-size: 16px;
+}
+html body dialog .document-step .document-photo small { clear: both; margin: 0 0 10px; }
+html body dialog .document-step .photo-options button:not(.btn) {
+  color: var(--trip-accent);
+  background: var(--trip-paper);
+  border: 1px solid var(--trip-line);
+  border-radius: 10px;
+}
+html body dialog .document-step .photo-options button:not(.btn):hover {
+  border-color: var(--trip-accent);
+}
+html body dialog .document-step button.btn:disabled {
+  background: var(--trip-soft) !important;
+  color: var(--trip-muted) !important;
+  cursor: not-allowed;
+  opacity: 1;
+}
+html body dialog .document-step .review-loading {
+  padding: 18px;
+  background: var(--trip-soft);
+  border-radius: 14px;
+  color: var(--trip-ink);
+}
+@media (min-width: 800px) {
+  html body dialog .document-step .document-photo:not(:has(.document-preview)) {
+    padding-right: 320px;
+    min-height: 78px;
+  }
+  html body dialog .document-step .document-photo:not(:has(.document-preview)) .photo-options {
+    position: absolute;
+    right: 16px;
+    width: 286px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  html body dialog .document-step .document-photo small { margin: 0; }
+}
+@media (max-width: 600px) {
+  html body dialog .panel .split:has(.trip-recap) { margin: 0 6px 6px; }
+  html body dialog .document-step .document-photo { padding: 12px; }
+}
+
+/* Customer reservations */
+.booking-progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  clear: both;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 14px;
+}
+.booking-progress li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line, #9aa9a6);
+  border-radius: 12px;
+}
+.booking-progress li[aria-current="step"] { border-color: #00886b; }
+.booking-progress small { display: block; margin-top: 4px; letter-spacing: normal; }
+.booking-progress-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+.booking-progress li[data-done="true"] .booking-progress-icon { background: #006847; color: white; }
+.booking-progress-arrow { margin-left: auto; flex-shrink: 0; }
+.booking-payment-locked p { font-size: .9rem; }
+@media (max-width: 700px) {
+  .booking-progress { grid-template-columns: 1fr; }
+  .booking-progress-arrow { transform: rotate(90deg); }
+}
+.document-step .submitted-docs { list-style: none; padding: 0; margin: 0; }
+.document-step .submitted-docs li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px; margin-bottom: 6px; border-radius: 12px;
+  background: var(--trip-soft); color: var(--trip-ink);
+}
+body:has(#main) header nav:has(.my-trips-link):not(.opened) { gap: clamp(10px, 1.3vw, 36px); }
+body:has(#main) header nav .my-trips-link, .panel a.booking-receipt-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 42px;
+  min-height: 42px;
+  color: #006741;
+  font-weight: 700;
+}
+html.night body:has(#main) header nav .my-trips-link,
+html.night .panel a.booking-receipt-link { color: #65edbd; }
+@media (min-width: 1024px) and (max-width: 1359px) {
+  header nav:not(.opened) .my-trips-link span {display:none}
+}
+.workspace.renter .desk .booked-cars { margin: 24px 0; min-width: 0; }
+.workspace.renter .booked-cars h2 { font-size: 22px; margin: 0 0 14px; }
+.booked-cars > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,315px),1fr));
+  gap: 12px;
+}
+.workspace.renter .booked-cars a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #c8dcd3;
+  border-radius: 16px;
+  background: white;
+  color: #143b2d;
+  text-decoration: none;
+}
+html.night .workspace.renter .booked-cars a {
+  background: #1c2221;
+  color: #f3fbf7;
+  border-color: #40544c;
+}
+.workspace.renter .booked-cars a:is(:hover,:focus-visible),
+.workspace.renter .rental-record:target { outline: 2px solid #15ab79; outline-offset: 2px; }
+.workspace.renter .rental-record { scroll-margin-top: 32px; }
+.booked-cars img { width: 28%; aspect-ratio:1; object-fit: cover; border-radius: 10px; }
+.booked-cars a > span:first-of-type { display:grid; gap:5px; justify-items:start; font-size:13px; }
+.booked-cars strong { font-size:16px; line-height:1.3; }
+.booked-cars a > span:last-child { margin-left:auto; font-size:20px; }
